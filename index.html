@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Battle — GDGoC DevFest</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+        .google-border {
+            border-image: linear-gradient(to right, #4285F4 25%, #EA4335 25% 50%, #FBBC04 50% 75%, #34A853 75%) 1;
+        }
+        .wheel-container { position: relative; width: 280px; height: 280px; margin: 0 auto; }
+        .wheel-pointer {
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+            width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent;
+            border-top: 24px solid #1e293b; z-index: 20; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col justify-between selection:bg-blue-100 selection:text-blue-700">
+
+    <!-- Top Navbar -->
+    <header class="bg-white border-b-4 google-border shadow-sm py-3 px-4 md:px-8 flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center font-black text-blue-600 shadow-sm">⚡</div>
+            <div>
+                <h1 class="font-extrabold text-base md:text-lg text-slate-800 flex items-center gap-2">
+                    <span id="txt-app-title">معركة الأوامر</span>
+                    <span class="text-[10px] bg-blue-50 text-blue-600 font-bold px-2 py-0.5 rounded-full border border-blue-200">PROMPT BATTLE</span>
+                </h1>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <!-- Language Switcher -->
+            <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold transition">
+                <span id="lang-btn-text">English</span>
+                <span>🌐</span>
+            </button>
+            <!-- Google Dots -->
+            <div class="hidden sm:flex gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#4285F4]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#EA4335]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FBBC04]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#34A853]"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container mx-auto px-4 py-6 max-w-3xl flex-grow">
+
+        <!-- ================= SCREEN 1: REGISTRATION & WHEEL ================= -->
+        <div id="screen-start" class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-100 text-center space-y-6">
+            <div>
+                <span class="text-4xl block mb-2">🎯</span>
+                <h2 id="txt-welcome-title" class="text-2xl md:text-3xl font-black text-slate-900">حلبة تحدي مهندسي الأوامر</h2>
+                <p id="txt-welcome-desc" class="text-slate-500 text-sm max-w-md mx-auto mt-1">
+                    أدخل اسمك، دوّر عجلة الحظ لسحب تحديك البرمجي، واكتب أفضل Prompt خلال 3 دقائق!
+                </p>
+            </div>
+
+            <!-- Player Input -->
+            <div class="max-w-sm mx-auto text-start">
+                <label id="txt-label-name" class="block text-xs font-bold text-slate-700 mb-1">الاسم أو اللقب المستعار:</label>
+                <input type="text" id="player-name" placeholder="مثال: غزة كودر" class="w-full px-4 py-3 border-2 border-slate-200 rounded-2xl focus:border-blue-500 focus:outline-none transition text-sm font-semibold">
+            </div>
+
+            <!-- Wheel of Fortune Section -->
+            <div class="py-2">
+                <p id="txt-wheel-prompt" class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">👇 اضغط لتدوير عجلة الحظ لاختيار التحدي</p>
+                <div class="wheel-container">
+                    <div class="wheel-pointer"></div>
+                    <canvas id="wheelCanvas" width="280" height="280" class="rounded-full shadow-lg border-4 border-white"></canvas>
+                </div>
+                
+                <button id="btn-spin" onclick="spinWheel()" class="mt-4 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-6 rounded-2xl transition shadow-md active:scale-95 text-sm">
+                    🎲 <span id="txt-btn-spin">تدوير العجلة</span>
+                </button>
+            </div>
+
+            <!-- Selected Mission Banner (Appears after spin) -->
+            <div id="selected-mission-box" class="hidden bg-blue-50 border-2 border-blue-200 rounded-2xl p-4 text-start transition animate-fade-in">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="mission-badge" class="px-2.5 py-0.5 rounded-full text-xs font-black bg-blue-600 text-white"></span>
+                    <span id="txt-ready-label" class="text-xs text-blue-700 font-bold">تحديك جاهز!</span>
+                </div>
+                <h4 id="mission-title-preview" class="font-extrabold text-slate-900 text-base"></h4>
+                <p id="mission-desc-preview" class="text-slate-600 text-xs mt-1 leading-relaxed"></p>
+                
+                <button onclick="startBattle()" class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-black py-3 px-6 rounded-xl shadow-lg shadow-blue-500/25 transition active:scale-95 flex items-center justify-center gap-2">
+                    <span id="txt-btn-start">انطلاق التحدي (3 دقائق)</span> 🚀
+                </button>
+            </div>
+
+            <!-- Mini Leaderboard -->
+            <div class="pt-6 border-t border-slate-100 text-start">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 id="txt-leaderboard-title" class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                        🏆 لوحة الشرف — أفضل 5 مهندسي أوامر
+                    </h3>
+                    <span class="text-[11px] text-slate-400 font-semibold" id="txt-live-tag">مباشر اليوم</span>
+                </div>
+                <div id="leaderboard-list" class="space-y-2">
+                    <!-- Loaded via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SCREEN 2: BATTLE ARENA ================= -->
+        <div id="screen-battle" class="hidden space-y-4">
+            <!-- Top Arena Bar -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 flex justify-between items-center">
+                <div class="text-start">
+                    <span id="txt-player-label" class="text-[10px] text-slate-400 font-bold block uppercase">المتسابق الحالي</span>
+                    <span id="arena-player-name" class="font-black text-slate-800 text-base"></span>
+                </div>
+                <!-- Countdown -->
+                <div class="flex items-center gap-2 bg-red-50 text-red-600 border border-red-200 px-4 py-2 rounded-2xl shadow-inner">
+                    <span class="text-xs font-bold" id="txt-timer-label">الوقت:</span>
+                    <span id="timer-display" class="font-black text-xl font-mono">03:00</span>
+                </div>
+            </div>
+
+            <!-- Mission Details Card -->
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-3xl p-5 text-start space-y-2">
+                <div class="flex justify-between items-center">
+                    <span id="arena-track-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-blue-600 text-white"></span>
+                    <span class="text-xs text-blue-700 font-bold" id="txt-rubric-tip">التقييم من 100 نقطة</span>
+                </div>
+                <h3 id="arena-mission-title" class="text-lg font-black text-slate-900"></h3>
+                <p id="arena-mission-desc" class="text-slate-700 text-xs md:text-sm leading-relaxed"></p>
+                
+                <div class="bg-white/80 rounded-xl p-2.5 border border-blue-100 text-[11px] text-slate-600 flex flex-wrap gap-2 justify-between">
+                    <span class="font-bold text-slate-800" id="txt-rubric-hint">معايير فحص الـ AI Agent:</span>
+                    <span>1️⃣ تحديد الدور (Role)</span>
+                    <span>2️⃣ دقة المتطلبات (Specs)</span>
+                    <span>3️⃣ القيود والأمان (Constraints)</span>
+                    <span>4️⃣ صيغة الكود (Format)</span>
+                </div>
+            </div>
+
+            <!-- Prompt Textarea Area -->
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 text-start space-y-3">
+                <div class="flex justify-between items-center">
+                    <label id="txt-label-prompt" class="font-bold text-slate-800 text-xs md:text-sm">اكتب الـ Prompt الهندسي الخاص بك هنا:</label>
+                    <span id="char-count" class="text-[11px] text-slate-400 font-mono">0 أحرف</span>
+                </div>
+                <textarea id="prompt-input" rows="8" placeholder="Act as a senior software engineer... اكتب تفاصيل طلبك بدقة واحترافية" class="w-full p-4 border-2 border-slate-200 rounded-2xl focus:border-blue-500 focus:outline-none transition text-sm leading-relaxed font-mono bg-slate-50/50"></textarea>
+                
+                <button onclick="evaluatePrompt()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-emerald-500/20 transition active:scale-95 text-base flex items-center justify-center gap-2">
+                    <span>⚡</span>
+                    <span id="txt-btn-submit">تحليل وتقييم الأمر بواسطة AI Agent</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= SCREEN 3: RESULTS & DASHBOARD ================= -->
+        <div id="screen-result" class="hidden bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-100 text-center space-y-6">
+            <div id="result-icon" class="text-5xl animate-bounce">🏆</div>
+            <div>
+                <h2 id="result-badge-text" class="text-2xl font-black text-slate-900"></h2>
+                <p id="result-player-congrats" class="text-slate-500 text-xs mt-1"></p>
+            </div>
+
+            <!-- Circular Gauge -->
+            <div class="relative w-36 h-36 mx-auto flex items-center justify-center">
+                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                    <path class="text-slate-100" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path id="score-stroke" class="text-blue-600 transition-all duration-1000 ease-out" stroke-dasharray="0, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                </svg>
+                <div class="absolute flex flex-col items-center">
+                    <span id="score-number" class="text-3xl font-black text-slate-800">0</span>
+                    <span class="text-[10px] text-slate-400 font-bold" id="txt-out-of">من 100</span>
+                </div>
+            </div>
+
+            <!-- Rubric Breakdown Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 text-start max-w-xl mx-auto">
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                    <span class="text-[10px] text-slate-400 font-bold block" id="txt-metric-role">الدور والسياق</span>
+                    <span id="metric-role" class="font-extrabold text-slate-800 text-base">0/25</span>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                    <span class="text-[10px] text-slate-400 font-bold block" id="txt-metric-specs">المواصفات</span>
+                    <span id="metric-specs" class="font-extrabold text-slate-800 text-base">0/25</span>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                    <span class="text-[10px] text-slate-400 font-bold block" id="txt-metric-constraints">القيود والأمان</span>
+                    <span id="metric-constraints" class="font-extrabold text-slate-800 text-base">0/25</span>
+                </div>
+                <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                    <span class="text-[10px] text-slate-400 font-bold block" id="txt-metric-format">صيغة المخرج</span>
+                    <span id="metric-format" class="font-extrabold text-slate-800 text-base">0/25</span>
+                </div>
+            </div>
+
+            <!-- AI Feedback Critique Box -->
+            <div id="ai-critique-box" class="bg-blue-50/80 border border-blue-200 rounded-2xl p-4 text-xs text-blue-950 text-start leading-relaxed max-w-xl mx-auto space-y-1">
+            </div>
+
+            <div class="pt-2">
+                <button onclick="resetToStart()" class="bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-3 px-8 rounded-2xl shadow-lg shadow-blue-500/20 transition active:scale-95 text-sm" id="txt-btn-again">
+                    🔄 خوض تحدٍ جديد
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-3 text-center text-xs text-slate-400 bg-white border-t border-slate-100">
+        Google Developer Groups on Campus — Al-Aqsa University 💙 | DevFest Gaza
+    </footer>
+
+    <!-- Script Application Logic -->
+    <script>
+        // ================= I18N DICTIONARY =================
+        let currentLang = "ar";
+        const translations = {
+            ar: {
+                appTitle: "معركة الأوامر",
+                welcomeTitle: "حلبة تحدي مهندسي الأوامر",
+                welcomeDesc: "أدخل اسمك، دوّر عجلة الحظ لسحب تحديك البرمجي، واكتب أفضل Prompt خلال 3 دقائق!",
+                labelName: "الاسم أو اللقب المستعار:",
+                namePlaceholder: "مثال: مبرمج غزة",
+                wheelPrompt: "👇 اضغط لتدوير عجلة الحظ لاختيار التحدي",
+                btnSpin: "تدوير العجلة",
+                readyLabel: "تحديك جاهز!",
+                btnStart: "انطلاق التحدي (3 دقائق)",
+                leaderboardTitle: "🏆 لوحة الشرف — أفضل 5 مهندسي أوامر",
+                liveTag: "مباشر اليوم",
+                playerLabel: "المتسابق الحالي",
+                timerLabel: "الوقت:",
+                rubricTip: "التقييم من 100 نقطة",
+                rubricHint: "معايير فحص الـ AI Agent:",
+                labelPrompt: "اكتب الـ Prompt الهندسي الخاص بك هنا:",
+                btnSubmit: "تحليل وتقييم الأمر بواسطة AI Agent",
+                outOf: "من 100",
+                metricRole: "الدور والسياق",
+                metricSpecs: "المواصفات",
+                metricConstraints: "القيود والأمان",
+                metricFormat: "صيغة المخرج",
+                btnAgain: "🔄 خوض تحدٍ جديد",
+                langBtnText: "English",
+                badgeMaster: "أسطورة هندسة الأوامر (Prompt Master) 🌟",
+                badgeSenior: "مهندس أوامر محترف (Senior Prompter) 🚀",
+                badgeJunior: "مطور واعد (Junior Prompter) 🌱",
+                noScores: "لا يوجد متسابقون بعد.. كن أول المنافسين!"
+            },
+            en: {
+                appTitle: "Prompt Battle",
+                welcomeTitle: "Prompt Engineering Arena",
+                welcomeDesc: "Enter your nickname, spin the wheel to unlock your mission, and engineer the best Prompt in 3 minutes!",
+                labelName: "Your Nickname:",
+                namePlaceholder: "e.g. GazaCoder",
+                wheelPrompt: "👇 Spin the wheel to get your technical challenge",
+                btnSpin: "Spin Wheel",
+                readyLabel: "Challenge Unlocked!",
+                btnStart: "Start Battle (3 Mins)",
+                leaderboardTitle: "🏆 Leaderboard — Top 5 Prompt Engineers",
+                liveTag: "Live Today",
+                playerLabel: "Current Player",
+                timerLabel: "Time:",
+                rubricTip: "Scored out of 100",
+                rubricHint: "AI Agent Grading Rubric:",
+                labelPrompt: "Type your engineered prompt here:",
+                btnSubmit: "Analyze & Score with AI Agent",
+                outOf: "out of 100",
+                metricRole: "Role & Persona",
+                metricSpecs: "Specifications",
+                metricConstraints: "Constraints & Safe",
+                metricFormat: "Output Format",
+                btnAgain: "🔄 Try Another Challenge",
+                langBtnText: "العربية",
+                badgeMaster: "Prompt Master Legend 🌟",
+                badgeSenior: "Senior Prompt Engineer 🚀",
+                badgeJunior: "Promising Junior Engineer 🌱",
+                noScores: "No contenders yet. Be the first to top the leaderboard!"
+            }
+        };
+
+        // ================= CHALLENGE MISSIONS DATA =================
+        const sectors = [
+            { label: "Frontend / UI", color: "#4285F4", key: "ui" },
+            { label: "Security & Safe", color: "#EA4335", key: "security" },
+            { label: "Backend / Logic", color: "#FBBC04", key: "logic" },
+            { label: "Gaza Utility", color: "#34A853", key: "gaza" }
+        ];
+
+        const challengeData = {
+            ui: {
+                ar: {
+                    title: "واجهة تطبيق لإدارة مهام الطلبة (Study & Task Hub)",
+                    desc: "اكتب برومبت يطلب بناء تطبيق مهام متجاوب للطلاب مع وضع ليلي، إمكانية حذف وإضافة المهام، وتخزينها في المتصفح، بملف HTML/Tailwind واحد."
+                },
+                en: {
+                    title: "Student Task & Study Hub Web UI",
+                    desc: "Write a prompt asking AI to build a responsive single-page study hub with dark mode, task add/delete features, and browser localStorage in one HTML file."
+                }
+            },
+            security: {
+                ar: {
+                    title: "فحص وتأمين كود تسجيل الدخول من ثغرات الحقن (SQLi)",
+                    desc: "اكتب برومبت يعطي كود دالة تسجيل دخول ويطلب من الذكاء الاصطناعي تدقيق الأمان، استخدام Prepared Statements، ومنع تسريب بيانات الجلسة."
+                },
+                en: {
+                    title: "Login Function Security Audit & SQLi Prevention",
+                    desc: "Write a prompt providing a vulnerable login snippet, directing the AI to audit security, implement Prepared Statements, and sanitize inputs."
+                }
+            },
+            logic: {
+                ar: {
+                    title: "خوارزمية إدارة وجدولة شحن بطاريات الطاقة البديلة",
+                    desc: "اكتب برومبت يطلب برمجة دالة تحسب الساعات المثالية لشحن البطاريات بناءً على جدول الكهرباء مع معالجة استثناءات الأرقام السالبة والقيم الفارغة."
+                },
+                en: {
+                    title: "Battery Charging Scheduling Algorithm",
+                    desc: "Write a prompt asking AI to build a smart scheduling function for solar batteries based on grid hours, handling negative values and edge cases."
+                }
+            },
+            gaza: {
+                ar: {
+                    title: "صفحة هبوط تفاعلية لمتجر منتجات شبابية في غزة",
+                    desc: "اكتب برومبت يطلب صفحة هبوط لمتجر إلكتروني محلي تدعم الطلب الفوري عبر واتساب، عرض الأسعار بالعملات المحلية، وتصميم متوافق مع شاشات الموبايل."
+                },
+                en: {
+                    title: "Landing Page for Local Gaza Startup Store",
+                    desc: "Write a prompt to generate an ecommerce landing page with WhatsApp direct ordering, responsive mobile layout, and local currency support."
+                }
+            }
+        };
+
+        // ================= WHEEL DRAWING & PHYSICS =================
+        let canvas = document.getElementById("wheelCanvas");
+        let ctx = canvas.getContext("2d");
+        let currentAngle = 0;
+        let isSpinning = false;
+        let selectedSectorKey = "ui";
+
+        function drawWheel() {
+            let numSectors = sectors.length;
+            let arc = (2 * Math.PI) / numSectors;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < numSectors; i++) {
+                let angle = currentAngle + i * arc;
+                ctx.beginPath();
+                ctx.fillStyle = sectors[i].color;
+                ctx.moveTo(140, 140);
+                ctx.arc(140, 140, 135, angle, angle + arc);
+                ctx.lineTo(140, 140);
+                ctx.fill();
+                ctx.stroke();
+
+                // Text
+                ctx.save();
+                ctx.translate(140, 140);
+                ctx.rotate(angle + arc / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 13px 'Cairo', sans-serif";
+                ctx.fillText(sectors[i].label, 120, 5);
+                ctx.restore();
+            }
+
+            // Center Pin
+            ctx.beginPath();
+            ctx.fillStyle = "#ffffff";
+            ctx.arc(140, 140, 25, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.fillStyle = "#1e293b";
+            ctx.font = "bold 12px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("GDG", 140, 140);
+        }
+
+        drawWheel();
+
+        function spinWheel() {
+            if (isSpinning) return;
+            const name = document.getElementById("player-name").value.trim();
+            if (!name) {
+                alert(currentLang === "ar" ? "يرجى إدخال اسمك المستعار أولاً!" : "Please enter your nickname first!");
+                return;
+            }
+
+            isSpinning = true;
+            document.getElementById("btn-spin").disabled = true;
+            document.getElementById("selected-mission-box").classList.add("hidden");
+
+            let spinVelocity = Math.random() * 0.25 + 0.35; // speed
+            let friction = 0.985;
+
+            function animate() {
+                spinVelocity *= friction;
+                currentAngle += spinVelocity;
+                drawWheel();
+
+                if (spinVelocity > 0.002) {
+                    requestAnimationFrame(animate);
+                } else {
+                    isSpinning = false;
+                    document.getElementById("btn-spin").disabled = false;
+                    calculateWheelResult();
+                }
+            }
+            animate();
+        }
+
+        function calculateWheelResult() {
+            let numSectors = sectors.length;
+            let arc = (2 * Math.PI) / numSectors;
+            // Pointer is at the top (angle = 3*PI/2)
+            let normalized = ( (3 * Math.PI / 2) - currentAngle ) % (2 * Math.PI);
+            if (normalized < 0) normalized += 2 * Math.PI;
+
+            let sectorIndex = Math.floor(normalized / arc);
+            selectedSectorKey = sectors[sectorIndex].key;
+
+            const mission = challengeData[selectedSectorKey][currentLang];
+            document.getElementById("mission-badge").innerText = sectors[sectorIndex].label;
+            document.getElementById("mission-title-preview").innerText = mission.title;
+            document.getElementById("mission-desc-preview").innerText = mission.desc;
+            document.getElementById("selected-mission-box").classList.remove("hidden");
+        }
+
+        // ================= BATTLE ARENA & TIMER =================
+        let timer = null;
+        let timeLeft = 180; // 3 minutes
+
+        function startBattle() {
+            const name = document.getElementById("player-name").value.trim();
+            document.getElementById("arena-player-name").innerText = name;
+
+            const mission = challengeData[selectedSectorKey][currentLang];
+            document.getElementById("arena-track-badge").innerText = sectors.find(s => s.key === selectedSectorKey).label;
+            document.getElementById("arena-mission-title").innerText = mission.title;
+            document.getElementById("arena-mission-desc").innerText = mission.desc;
+            document.getElementById("prompt-input").value = "";
+            document.getElementById("char-count").innerText = "0 " + (currentLang === "ar" ? "أحرف" : "chars");
+
+            document.getElementById("screen-start").classList.add("hidden");
+            document.getElementById("screen-battle").classList.remove("hidden");
+
+            timeLeft = 180;
+            updateTimerDisplay();
+            clearInterval(timer);
+            timer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    evaluatePrompt();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+            const s = String(timeLeft % 60).padStart(2, '0');
+            document.getElementById("timer-display").innerText = `${m}:${s}`;
+        }
+
+        document.getElementById("prompt-input").addEventListener("input", function() {
+            document.getElementById("char-count").innerText = `${this.value.length} ` + (currentLang === "ar" ? "أحرف" : "chars");
+        });
+
+        // ================= AI AGENT EVALUATION ENGINE =================
+        function evaluatePrompt() {
+            clearInterval(timer);
+            const prompt = document.getElementById("prompt-input").value.trim().toLowerCase();
+
+            let roleScore = 0;
+            let specsScore = 0;
+            let constraintsScore = 0;
+            let formatScore = 0;
+            let feedback = [];
+
+            // 1. Role & Persona Check (25 pts)
+            const roleKeywords = ["act as", "role", "expert", "senior", "engineer", "developer", "بصفتك", "خبير", "مهندس", "مطور"];
+            if (roleKeywords.some(w => prompt.includes(w))) {
+                roleScore = 25;
+                feedback.push(currentLang === "ar" ? "✅ حددت هوية وخبرة الذكاء الاصطناعي (Role) باحترافية." : "✅ Excellent! Defined AI role & seniority clearly.");
+            } else {
+                roleScore = 10;
+                feedback.push(currentLang === "ar" ? "⚠️ لم تحدد دوراً واضحاً (مثل: Act as a Senior Frontend Developer)." : "⚠️ Missing clear persona (e.g. Act as a Senior Engineer).");
+            }
+
+            // 2. Specifications & Depth (25 pts)
+            if (prompt.length > 280) specsScore = 25;
+            else if (prompt.length > 130) specsScore = 18;
+            else specsScore = 8;
+
+            // 3. Constraints, Security & Edge Cases (25 pts)
+            const constraintKeywords = ["prevent", "secure", "validation", "sanitize", "error", "responsive", "edge case", "أمان", "تحقق", "ثغرة", "متجاوب", "حماية"];
+            if (constraintKeywords.some(w => prompt.includes(w))) {
+                constraintsScore = 25;
+                feedback.push(currentLang === "ar" ? "✅ قمت بوضع قيود برمجية وأمنية وشروط استثنائية (Constraints)." : "✅ Robust security & responsive constraints specified.");
+            } else {
+                constraintsScore = 12;
+                feedback.push(currentLang === "ar" ? "⚠️ أمرك يفتقر لشروط الأمان والتحقق من الأخطاء (Edge Cases)." : "⚠️ Lacks validation, security or edge-case constraints.");
+            }
+
+            // 4. Output Format (25 pts)
+            const formatKeywords = ["single file", "html", "clean code", "tailwind", "structure", "ملف واحد", "كود فقط", "صيغة"];
+            if (formatKeywords.some(w => prompt.includes(w))) {
+                formatScore = 25;
+                feedback.push(currentLang === "ar" ? "✅ حددت صيغة ونوع الكود المخرج بدقة عالية (Format)." : "✅ Precise expected output format specified.");
+            } else {
+                formatScore = 10;
+                feedback.push(currentLang === "ar" ? "⚠️ يُفضل تحديد شكل المخرج (مثل: In a single HTML file with Tailwind)." : "⚠️ Output format was not explicitly bounded.");
+            }
+
+            const totalScore = roleScore + specsScore + constraintsScore + formatScore;
+
+            // Switch Screen
+            document.getElementById("screen-battle").classList.add("hidden");
+            document.getElementById("screen-result").classList.remove("hidden");
+
+            document.getElementById("score-number").innerText = totalScore;
+            document.getElementById("score-stroke").setAttribute("stroke-dasharray", `${totalScore}, 100`);
+
+            document.getElementById("metric-role").innerText = `${roleScore}/25`;
+            document.getElementById("metric-specs").innerText = `${specsScore}/25`;
+            document.getElementById("metric-constraints").innerText = `${constraintsScore}/25`;
+            document.getElementById("metric-format").innerText = `${formatScore}/25`;
+            document.getElementById("ai-critique-box").innerHTML = feedback.map(f => `<p>${f}</p>`).join("");
+
+            // Badge Title
+            const t = translations[currentLang];
+            let badge = t.badgeJunior;
+            if (totalScore >= 80) badge = t.badgeMaster;
+            else if (totalScore >= 60) badge = t.badgeSenior;
+            document.getElementById("result-badge-text").innerText = badge;
+
+            const name = document.getElementById("player-name").value.trim();
+            document.getElementById("result-player-congrats").innerText = `${name} | ${sectors.find(s => s.key === selectedSectorKey).label}`;
+
+            // Save to Leaderboard
+            saveToLeaderboard(name, totalScore, sectors.find(s => s.key === selectedSectorKey).label);
+
+            if (totalScore >= 70) {
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+            }
+        }
+
+        // ================= LEADERBOARD LOGIC =================
+        function saveToLeaderboard(name, score, track) {
+            let board = JSON.parse(localStorage.getItem("gdg_prompt_battle_scores") || "[]");
+            board.push({ name, score, track, time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) });
+            board.sort((a,b) => b.score - a.score);
+            board = board.slice(0, 5); // Keep Top 5
+            localStorage.setItem("gdg_prompt_battle_scores", JSON.stringify(board));
+            renderLeaderboard();
+        }
+
+        function renderLeaderboard() {
+            const list = document.getElementById("leaderboard-list");
+            let board = JSON.parse(localStorage.getItem("gdg_prompt_battle_scores") || "[]");
+            if (board.length === 0) {
+                list.innerHTML = `<p class="text-slate-400 text-xs text-center py-2">${translations[currentLang].noScores}</p>`;
+                return;
+            }
+            list.innerHTML = board.map((item, idx) => `
+                <div class="flex justify-between items-center bg-slate-50 p-2.5 rounded-2xl border border-slate-100 text-xs">
+                    <div class="flex items-center gap-2">
+                        <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-black flex items-center justify-center text-[10px]">#${idx+1}</span>
+                        <div>
+                            <span class="font-extrabold text-slate-800">${item.name}</span>
+                            <span class="text-[10px] text-slate-400 block">${item.track}</span>
+                        </div>
+                    </div>
+                    <span class="font-black text-blue-600 text-sm">${item.score} pts</span>
+                </div>
+            `).join("");
+        }
+
+        function resetToStart() {
+            document.getElementById("screen-result").classList.add("hidden");
+            document.getElementById("screen-start").classList.remove("hidden");
+            document.getElementById("selected-mission-box").classList.add("hidden");
+            renderLeaderboard();
+        }
+
+        // ================= LANGUAGE TOGGLE =================
+        function toggleLanguage() {
+            currentLang = (currentLang === "ar") ? "en" : "ar";
+            document.documentElement.dir = (currentLang === "ar") ? "rtl" : "ltr";
+            document.documentElement.lang = currentLang;
+
+            const t = translations[currentLang];
+            document.getElementById("txt-app-title").innerText = t.appTitle;
+            document.getElementById("txt-welcome-title").innerText = t.welcomeTitle;
+            document.getElementById("txt-welcome-desc").innerText = t.welcomeDesc;
+            document.getElementById("txt-label-name").innerText = t.labelName;
+            document.getElementById("player-name").placeholder = t.namePlaceholder;
+            document.getElementById("txt-wheel-prompt").innerText = t.wheelPrompt;
+            document.getElementById("txt-btn-spin").innerText = t.btnSpin;
+            document.getElementById("txt-ready-label").innerText = t.readyLabel;
+            document.getElementById("txt-btn-start").innerText = t.btnStart;
+            document.getElementById("txt-leaderboard-title").innerText = t.leaderboardTitle;
+            document.getElementById("txt-live-tag").innerText = t.liveTag;
+            document.getElementById("txt-player-label").innerText = t.playerLabel;
+            document.getElementById("txt-timer-label").innerText = t.timerLabel;
+            document.getElementById("txt-rubric-tip").innerText = t.rubricTip;
+            document.getElementById("txt-rubric-hint").innerText = t.rubricHint;
+            document.getElementById("txt-label-prompt").innerText = t.labelPrompt;
+            document.getElementById("txt-btn-submit").innerText = t.btnSubmit;
+            document.getElementById("txt-out-of").innerText = t.outOf;
+            document.getElementById("txt-metric-role").innerText = t.metricRole;
+            document.getElementById("txt-metric-specs").innerText = t.metricSpecs;
+            document.getElementById("txt-metric-constraints").innerText = t.metricConstraints;
+            document.getElementById("txt-metric-format").innerText = t.metricFormat;
+            document.getElementById("txt-btn-again").innerText = t.btnAgain;
+            document.getElementById("lang-btn-text").innerText = t.langBtnText;
+
+            renderLeaderboard();
+        }
+
+        // Initial Load
+        renderLeaderboard();
+    </script>
+</body>
+</html>
