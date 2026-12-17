@@ -191,11 +191,70 @@
             box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.15);
         }
 
+        /* Mode Selector Tabs (عجلة أم يدوي) */
+        .mode-selector {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .mode-btn {
+            border: none;
+            padding: 8px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            background: transparent;
+            color: var(--slate-500);
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: #ffffff;
+            color: var(--slate-900);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        /* Manual Track Cards Grid */
+        .manual-tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px auto;
+            max-width: 600px;
+        }
+
+        .track-select-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 12px 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .track-select-card:hover {
+            border-color: var(--g-blue);
+            background: #eff6ff;
+            transform: translateY(-2px);
+        }
+
+        .track-select-card.selected {
+            border-color: var(--g-blue);
+            background: #dbeafe;
+        }
+
+        /* Wheel Styles */
         .wheel-box {
             position: relative;
             width: 280px;
             height: 280px;
-            margin: 15px auto;
+            margin: 10px auto;
         }
 
         .wheel-needle {
@@ -255,6 +314,7 @@
             margin-top: 15px;
         }
 
+        /* Battle Arena */
         .arena-top {
             background: #ffffff;
             border: 2px solid #e2e8f0;
@@ -294,6 +354,7 @@
             border-color: var(--g-blue);
         }
 
+        /* Result & Score */
         .score-circle {
             width: 130px;
             height: 130px;
@@ -340,11 +401,56 @@
             margin-bottom: 16px;
         }
 
+        /* Leaderboard Controls & Table */
+        .lb-filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .lb-toggle-tabs {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 3px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .lb-tab-btn {
+            border: none;
+            padding: 5px 12px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            background: transparent;
+            color: var(--slate-500);
+            transition: all 0.2s;
+        }
+
+        .lb-tab-btn.active {
+            background: var(--g-blue);
+            color: #ffffff;
+        }
+
+        .lb-limit-select {
+            padding: 4px 8px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 11px;
+            font-weight: 700;
+            background: #ffffff;
+            outline: none;
+        }
+
         .lb-table {
             width: 100%;
             border-collapse: separate;
             border-spacing: 0 6px;
-            margin-top: 8px;
+            margin-top: 4px;
             text-align: start;
         }
 
@@ -366,18 +472,61 @@
         .lb-table tr td:first-child { border-radius: 0 10px 10px 0; border-right: 1px solid #e2e8f0; }
         .lb-table tr td:last-child { border-radius: 10px 0 0 10px; border-left: 1px solid #e2e8f0; }
 
+        /* Admin Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: 24px;
+            max-width: 540px;
+            width: 90%;
+            padding: 24px;
+            border: 2px solid #0f172a;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+            text-align: start;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
         .footer {
             text-align: center;
-            padding: 14px;
+            padding: 14px 24px;
             font-size: 11px;
             color: var(--slate-500);
             background: #ffffff;
             border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-lock-btn {
+            background: none;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            opacity: 0.4;
+            transition: opacity 0.2s;
+        }
+
+        .admin-lock-btn:hover {
+            opacity: 1;
         }
 
         @media (max-width: 640px) {
             .steps-grid { grid-template-columns: 1fr; }
+            .manual-tracks-grid { grid-template-columns: 1fr 1fr; }
             .rubric-grid { grid-template-columns: 1fr 1fr; }
+            .lb-filter-bar { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
@@ -404,13 +553,19 @@
         <!-- ================= SCREEN 1: LOBBY ================= -->
         <section id="screen-start" class="card">
             <h2 id="lbl-arena-title" style="font-size: 22px; font-weight: 900; margin-bottom: 4px;">حلبة معركة مهندسي الأوامر 🎯</h2>
-            <p id="lbl-arena-desc" style="font-size: 12px; color: var(--slate-500);">اسحب تخصصك عبر عجلة الحظ، وصغ أدق Prompt في 3 دقائق لتقييم الـ AI Agent!</p>
+            <p id="lbl-arena-desc" style="font-size: 12px; color: var(--slate-500); margin-bottom: 12px;">اسحب تخصصك أو اختره يدوياً، وصغ أدق Prompt في 3 دقائق لتقييم الـ AI Agent!</p>
+
+            <!-- Mode Selector Tabs -->
+            <div class="mode-selector">
+                <button id="btn-mode-wheel" onclick="setSelectionMode('wheel')" class="mode-btn active">🎲 عجلة الحظ (عشوائي)</button>
+                <button id="btn-mode-manual" onclick="setSelectionMode('manual')" class="mode-btn">🎯 اختيار التخصص يدوياً</button>
+            </div>
 
             <!-- Steps -->
             <div class="steps-grid">
                 <div class="step-card step-blue">
                     <div class="step-num">1</div>
-                    <div class="step-txt" id="lbl-step-1">أدخل اسمك ودوّر العجلة لسحب التحدي المناسب.</div>
+                    <div class="step-txt" id="lbl-step-1">أدخل اسمك ودوّر العجلة أو اختر تخصصك يدوياً.</div>
                 </div>
                 <div class="step-card step-pink">
                     <div class="step-num">2</div>
@@ -422,14 +577,14 @@
                 </div>
             </div>
 
-            <!-- Nickname -->
+            <!-- Nickname Input -->
             <div class="input-group">
                 <label class="input-label" id="lbl-name-input">اسمك أو لقبك المستعار:</label>
                 <input type="text" id="player-name" class="input-field" placeholder="مثال: غزة ديف 2026">
             </div>
 
-            <!-- Crisp Wheel -->
-            <div style="margin: 10px 0;">
+            <!-- Option A: Wheel Section -->
+            <div id="section-wheel" style="margin: 10px 0;">
                 <div class="wheel-box">
                     <div class="wheel-needle"></div>
                     <canvas id="wheelCanvas"></canvas>
@@ -439,7 +594,15 @@
                 </button>
             </div>
 
-            <!-- Unlocked Mission -->
+            <!-- Option B: Manual Selection Grid -->
+            <div id="section-manual" class="hidden-screen" style="margin: 15px 0;">
+                <p style="font-size: 12px; font-weight: 700; color: var(--slate-700); margin-bottom: 8px;" id="lbl-manual-prompt">اضغط على تخصصك لفتح التحدي مباشرة:</p>
+                <div class="manual-tracks-grid" id="manual-tracks-container">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Unlocked Mission Banner -->
             <div id="mission-ready-box" class="mission-ready-banner hidden-screen">
                 <span id="mission-track-tag" style="background: var(--g-blue); color: #fff; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 800;"></span>
                 <h3 id="ready-mission-title" style="margin: 8px 0 4px 0; font-size: 15px; font-weight: 800;"></h3>
@@ -449,12 +612,28 @@
                 </button>
             </div>
 
-            <!-- Leaderboard -->
+            <!-- Enhanced Leaderboard with Rounds & Filters -->
             <div style="margin-top: 24px; border-top: 2px solid #f1f5f9; padding-top: 16px; text-align: start;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                    <h3 style="font-size: 14px; font-weight: 800;" id="lbl-lb-heading">🏆 لوحة صدارة مهندسي الأوامر (مباشر 🟢)</h3>
-                    <span id="db-status-badge" style="font-size: 10px; color: var(--g-green); font-weight: bold;">سحابي متصل</span>
+                <div class="lb-filter-bar">
+                    <div>
+                        <h3 style="font-size: 14px; font-weight: 800;" id="lbl-lb-heading">🏆 لوحة الصدارة</h3>
+                        <span id="lbl-current-round-tag" style="font-size: 10px; color: var(--g-blue); font-weight: bold;">الجولة الحالية: #1</span>
+                    </div>
+
+                    <!-- View Filter Tabs: Current Round vs All Time -->
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div class="lb-toggle-tabs">
+                            <button id="tab-round" onclick="setLeaderboardFilter('round')" class="lb-tab-btn active">🎯 الجولة الحالية</button>
+                            <button id="tab-all" onclick="setLeaderboardFilter('all')" class="lb-tab-btn">🌍 الترتيب العام الشامل</button>
+                        </div>
+                        <select id="lb-limit" onchange="changeLeaderboardLimit()" class="lb-limit-select">
+                            <option value="5">أفضل 5</option>
+                            <option value="10">أفضل 10</option>
+                            <option value="50">عرض الكل</option>
+                        </select>
+                    </div>
                 </div>
+
                 <table class="lb-table">
                     <thead>
                         <tr>
@@ -542,10 +721,58 @@
 
     </main>
 
-    <!-- Footer -->
+    <!-- Footer with Admin Lock -->
     <footer class="footer">
-        Google Developer Groups on Campus — Al-Aqsa University 💙 | DevFest Gaza 2026
+        <span>Google Developer Groups on Campus — Al-Aqsa University 💙 | DevFest Gaza 2026</span>
+        <button onclick="openAdminModal()" class="admin-lock-btn" title="لوحة تحكم المنظمين">🔒</button>
     </footer>
+
+    <!-- ================= ADMIN MODAL ================= -->
+    <div id="admin-modal" class="modal-overlay hidden-screen">
+        <div class="modal-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h3 style="font-size: 16px; font-weight: 900; color: var(--slate-900);">🔐 لوحة تحكم المنظمين (إدارة الجولات)</h3>
+                <button onclick="closeAdminModal()" style="background: none; border: none; font-size: 18px; cursor: pointer;">✕</button>
+            </div>
+
+            <!-- PIN Login State -->
+            <div id="admin-login-box">
+                <p style="font-size: 12px; color: var(--slate-500); margin-bottom: 8px;">أدخل الرمز السري للوصول لإدارة الجولات:</p>
+                <input type="password" id="admin-pin-input" class="input-field" placeholder="رمز الدخول (PIN)" style="margin-bottom: 10px;">
+                <button onclick="verifyAdminPin()" class="btn-action" style="padding: 10px 20px; font-size: 13px;">تأكيد الدخول</button>
+            </div>
+
+            <!-- Admin Controls Box -->
+            <div id="admin-controls-box" class="hidden-screen">
+                <!-- Soft Reset / New Round Box -->
+                <div style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 14px; border-radius: 14px; margin-bottom: 14px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <strong style="color: #1e40af; font-size: 13px;">🎯 إدارة الجولات الحالية</strong>
+                        <span id="admin-round-indicator" style="background: var(--g-blue); color: #fff; padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 800;">الجولة: 1</span>
+                    </div>
+                    <p style="font-size: 11px; color: #1e3a8a; margin-bottom: 10px; line-height: 1.5;">
+                        لبدء جولة جديدة للدفعة القادمة وتصفير الشاشة الحالية <strong>دون حذف أي بيانات سابقة من السحابة</strong>:
+                    </p>
+                    <div style="display: flex; gap: 8px;">
+                        <button onclick="adminStartNextRound()" class="btn-action" style="background: var(--g-blue); padding: 8px 14px; font-size: 12px;">
+                            ➕ بدء الجولة القادمة (تصفير الشاشة)
+                        </button>
+                        <button onclick="adminSetRoundPrompt()" class="btn-action" style="background: #0f172a; padding: 8px 14px; font-size: 12px;">
+                            🔢 تحديد رقم جولة يدوياً
+                        </button>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <h4 style="font-size: 13px; font-weight: 800;">📋 الأرشيف السحابي الكامل:</h4>
+                    <span id="admin-total-records-count" style="font-size: 11px; color: var(--slate-500); font-weight: bold;">إجمالي المسجلين: 0</span>
+                </div>
+                <div id="admin-records-list" style="max-height: 220px; overflow-y: auto; font-size: 11px;">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Logic Script -->
     <script>
@@ -562,7 +789,13 @@
             console.warn("تعذر الاتصال بـ Supabase، سيتم استخدام التخزين المحلي:", e);
         }
 
-        // ================= 2. SOUND EFFECTS (WEB AUDIO API) =================
+        // ================= 2. ACTIVE ROUND STATE =================
+        // رقم الجولة الحالية مخزن محلياً (يبدأ من 1 ويتغير من لوحة الأدمن)
+        let activeRound = parseInt(localStorage.getItem("devfest_active_round") || "1");
+        let activeFilterMode = "round"; // "round" or "all"
+        let activeLimit = 5;
+
+        // ================= 3. SOUND EFFECTS (WEB AUDIO API) =================
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
         function playTickSound() {
@@ -610,19 +843,19 @@
             });
         }
 
-        // ================= 3. BILINGUAL DICTIONARY =================
+        // ================= 4. BILINGUAL DICTIONARY =================
         let currentLang = "ar";
         const i18n = {
             ar: {
                 arenaTitle: "حلبة معركة مهندسي الأوامر 🎯",
-                arenaDesc: "اسحب تخصصك عبر عجلة الحظ، وصغ أدق Prompt في 3 دقائق لتقييم الـ AI Agent!",
-                step1: "أدخل اسمك ودوّر العجلة لسحب التحدي المناسب.",
+                arenaDesc: "اسحب تخصصك أو اختره يدوياً، وصغ أدق Prompt في 3 دقائق لتقييم الـ AI Agent!",
+                step1: "أدخل اسمك ودوّر العجلة أو اختر تخصصك يدوياً.",
                 step2: "اكتب الـ Prompt الهندسي خلال 3 دقائق قبل انتهاء الوقت.",
                 step3: "الـ AI Agent يفحص أمرك ويعطيك التقييم الحقيقي من 100.",
                 nameInput: "اسمك أو لقبك المستعار:",
                 spinBtn: "تدوير العجلة الآن",
                 startBtn: "انطلاق التحدي (3 دقائق)",
-                lbHeading: "🏆 لوحة صدارة مهندسي الأوامر (مباشر 🟢)",
+                lbHeading: "🏆 لوحة الصدارة",
                 playerTag: "المتسابق الحالي:",
                 writeLabel: "اكتب الـ Prompt الهندسي الخاص بك:",
                 evalBtn: "تحليل وتقييم الأمر بالذكاء الاصطناعي",
@@ -637,18 +870,23 @@
                 badgeSenior: "مهندس أوامر محترف (Senior Prompter) 🚀",
                 badgeJunior: "مطور مبتدئ (Junior Prompter) 🌱",
                 badgeFail: "أمر غير مكتمل أو عشوائي (Needs Effort) ⚠️",
-                noScores: "لا يوجد نتائج بعد.. كن أول المنافسين!"
+                noScores: "لا يوجد نتائج بعد.. كن أول المنافسين!",
+                modeWheel: "🎲 عجلة الحظ (عشوائي)",
+                modeManual: "🎯 اختيار التخصص يدوياً",
+                manualPrompt: "اضغط على تخصصك لفتح التحدي مباشرة:",
+                tabRound: "🎯 الجولة الحالية",
+                tabAll: "🌍 الترتيب العام الشامل"
             },
             en: {
                 arenaTitle: "Prompt Engineering Arena 🎯",
-                arenaDesc: "Spin the wheel for your domain, and engineer the best prompt in 3 minutes!",
-                step1: "Enter your nickname and spin the wheel for a mission.",
+                arenaDesc: "Spin the wheel or pick your track manually, and engineer the best prompt in 3 mins!",
+                step1: "Enter your nickname, then spin wheel or pick manually.",
                 step2: "Engineer your detailed prompt in 3 minutes before time ends.",
                 step3: "AI Agent audits your prompt rigorously out of 100.",
                 nameInput: "Your Nickname:",
                 spinBtn: "Spin Wheel Now",
                 startBtn: "Start Battle (3 Mins)",
-                lbHeading: "🏆 Prompt Hunters Leaderboard (Live 🟢)",
+                lbHeading: "🏆 Leaderboard",
                 playerTag: "Current Player:",
                 writeLabel: "Type your engineered prompt here:",
                 evalBtn: "Analyze & Score with AI Agent",
@@ -663,18 +901,23 @@
                 badgeSenior: "Senior Prompt Engineer 🚀",
                 badgeJunior: "Junior Prompter 🌱",
                 badgeFail: "Incomplete / Invalid Prompt ⚠️",
-                noScores: "No contenders yet. Be the first to top the board!"
+                noScores: "No contenders yet. Be the first to top the board!",
+                modeWheel: "🎲 Spin Wheel (Random)",
+                modeManual: "🎯 Pick Track Manually",
+                manualPrompt: "Click your preferred domain to unlock mission directly:",
+                tabRound: "🎯 Current Round",
+                tabAll: "🌍 All-Time Standings"
             }
         };
 
-        // ================= 4. SECTORS & EXPANDED CHALLENGE BANK =================
+        // ================= 5. SECTORS & EXPANDED CHALLENGE BANK =================
         const sectors = [
-            { label: "AI & Agents", color: "#4285F4", key: "ai" },
-            { label: "Security", color: "#EA4335", key: "security" },
-            { label: "Architecture", color: "#FBBC04", key: "arch" },
-            { label: "Pharmacy & Health", color: "#34A853", key: "health" },
-            { label: "Business & Freelance", color: "#8B5CF6", key: "biz" },
-            { label: "Education & Teaching", color: "#0D9488", key: "edu" }
+            { label: "AI & Agents", color: "#4285F4", icon: "🤖", key: "ai" },
+            { label: "Security", color: "#EA4335", icon: "🛡️", key: "security" },
+            { label: "Architecture", color: "#FBBC04", icon: "🏛️", key: "arch" },
+            { label: "Pharmacy & Health", color: "#34A853", icon: "💊", key: "health" },
+            { label: "Business & Freelance", color: "#8B5CF6", icon: "💼", key: "biz" },
+            { label: "Education & Teaching", color: "#0D9488", icon: "🎓", key: "edu" }
         ];
 
         const challenges = {
@@ -704,12 +947,54 @@
             }
         };
 
-        // ================= 5. ULTRA-SHARP RETINA WHEEL =================
+        let selectedKey = "ai";
+
+        // ================= 6. SELECTION MODE (WHEEL vs MANUAL) =================
+        function setSelectionMode(mode) {
+            playClickSound();
+            document.getElementById("btn-mode-wheel").classList.toggle("active", mode === "wheel");
+            document.getElementById("btn-mode-manual").classList.toggle("active", mode === "manual");
+            
+            document.getElementById("section-wheel").classList.toggle("hidden-screen", mode !== "wheel");
+            document.getElementById("section-manual").classList.toggle("hidden-screen", mode !== "manual");
+            document.getElementById("mission-ready-box").classList.add("hidden-screen");
+        }
+
+        function renderManualTracks() {
+            const container = document.getElementById("manual-tracks-container");
+            container.innerHTML = sectors.map(sec => `
+                <div onclick="pickTrackManually('${sec.key}')" class="track-select-card" id="manual-btn-${sec.key}">
+                    <span style="font-size: 20px; display: block; margin-bottom: 2px;">${sec.icon}</span>
+                    <strong style="font-size: 11px; color: var(--slate-800); display: block;">${sec.label}</strong>
+                </div>
+            `).join("");
+        }
+
+        function pickTrackManually(key) {
+            const name = document.getElementById("player-name").value.trim();
+            if (!name) {
+                alert(currentLang === "ar" ? "يرجى إدخال اسمك أولاً!" : "Please enter your nickname first!");
+                return;
+            }
+            playClickSound();
+            selectedKey = key;
+
+            document.querySelectorAll(".track-select-card").forEach(el => el.classList.remove("selected"));
+            const target = document.getElementById(`manual-btn-${key}`);
+            if (target) target.classList.add("selected");
+
+            const mission = challenges[selectedKey][currentLang];
+            document.getElementById("mission-track-tag").innerText = sectors.find(s => s.key === selectedKey).label;
+            document.getElementById("ready-mission-title").innerText = mission.title;
+            document.getElementById("ready-mission-desc").innerText = mission.desc;
+            document.getElementById("mission-ready-box").classList.remove("hidden-screen");
+        }
+
+        // ================= 7. ULTRA-SHARP RETINA WHEEL =================
         const canvas = document.getElementById("wheelCanvas");
         const ctx = canvas.getContext("2d");
         let currentAngle = 0;
         let isSpinning = false;
-        let selectedKey = "ai";
 
         function setupRetinaCanvas() {
             const dpr = window.devicePixelRatio || 1;
@@ -814,7 +1099,7 @@
             playClickSound();
         }
 
-        // ================= 6. ARENA & TIMER =================
+        // ================= 8. ARENA & TIMER =================
         let timer = null;
         let timeLeft = 180;
 
@@ -856,7 +1141,7 @@
             document.getElementById("char-counter").innerText = `${this.value.length} ` + (currentLang === "ar" ? "أحرف" : "chars");
         });
 
-        // ================= 7. SCORING ENGINE =================
+        // ================= 9. SCORING ENGINE =================
         function evaluatePrompt() {
             clearInterval(timer);
             playClickSound();
@@ -913,7 +1198,7 @@
 
             const totalScore = roleScore + specsScore + consScore + formScore;
 
-            // Render Screen 3
+            // Render Results Screen
             document.getElementById("screen-battle").classList.add("hidden-screen");
             document.getElementById("screen-result").classList.remove("hidden-screen");
 
@@ -933,10 +1218,10 @@
 
             const name = document.getElementById("player-name").value.trim();
             const sectorLabel = sectors.find(s => s.key === selectedKey).label;
-            document.getElementById("result-sub-info").innerText = `${name} | ${sectorLabel}`;
+            document.getElementById("result-sub-info").innerText = `${name} | ${sectorLabel} (Round #${activeRound})`;
 
             if (totalScore > 0) {
-                saveScoreToCloud(name, totalScore, sectorLabel);
+                saveScoreToCloud(name, totalScore, sectorLabel, activeRound);
             }
 
             if (totalScore >= 60) {
@@ -945,13 +1230,14 @@
             }
         }
 
-        // ================= 8. SUPABASE SYNC & LEADERBOARD =================
-        async function saveScoreToCloud(name, score, track) {
+        // ================= 10. SUPABASE CLOUD SAVE WITH ROUNDS =================
+        async function saveScoreToCloud(name, score, track, roundNum) {
             if (supabaseClient) {
                 try {
+                    // نرسل النتيجة مع رقم الجولة
                     const { error } = await supabaseClient
                         .from('leaderboard')
-                        .insert([{ name: name, score: score, track: track }]);
+                        .insert([{ name: name, score: score, track: track, round: roundNum }]);
                     if (error) throw error;
                     renderLeaderboardFromCloud();
                     return;
@@ -959,38 +1245,69 @@
                     console.warn("فشل الحفظ في السحابة، جاري الحفظ محلياً:", e);
                 }
             }
-            saveScoreLocally(name, score, track);
+            saveScoreLocally(name, score, track, roundNum);
         }
 
-        function saveScoreLocally(name, score, track) {
-            let board = JSON.parse(localStorage.getItem("devfest_prompt_battle_v3") || "[]");
-            board.push({ name, score, track });
+        function saveScoreLocally(name, score, track, roundNum) {
+            let board = JSON.parse(localStorage.getItem("devfest_prompt_battle_v4") || "[]");
+            board.push({ id: Date.now(), name, score, track, round: roundNum });
             board.sort((a,b) => b.score - a.score);
-            board = board.slice(0, 5);
-            localStorage.setItem("devfest_prompt_battle_v3", JSON.stringify(board));
-            renderLeaderboardRows(board);
+            localStorage.setItem("devfest_prompt_battle_v4", JSON.stringify(board));
+            renderLeaderboardFromCloud();
+        }
+
+        // ================= 11. DYNAMIC LEADERBOARD RENDERING & FILTERING =================
+        function setLeaderboardFilter(mode) {
+            playClickSound();
+            activeFilterMode = mode;
+            document.getElementById("tab-round").classList.toggle("active", mode === "round");
+            document.getElementById("tab-all").classList.toggle("active", mode === "all");
+            renderLeaderboardFromCloud();
+        }
+
+        function changeLeaderboardLimit() {
+            playClickSound();
+            activeLimit = parseInt(document.getElementById("lb-limit").value);
+            renderLeaderboardFromCloud();
         }
 
         async function renderLeaderboardFromCloud() {
-            const tbody = document.getElementById("leaderboard-rows");
+            // تحديث نص الجولة الحالية
+            document.getElementById("lbl-current-round-tag").innerText = (currentLang === "ar") 
+                ? `الجولة الحالية: #${activeRound}` 
+                : `Current Round: #${activeRound}`;
+
+            let dataToDisplay = [];
+
             if (supabaseClient) {
                 try {
-                    const { data, error } = await supabaseClient
-                        .from('leaderboard')
-                        .select('*')
-                        .order('score', { ascending: false })
-                        .limit(5);
+                    let query = supabaseClient.from('leaderboard').select('*').order('score', { ascending: false });
+                    
+                    // إذا كان الفلتر للجولة الحالية فقط
+                    if (activeFilterMode === "round") {
+                        query = query.eq('round', activeRound);
+                    }
+                    
+                    query = query.limit(activeLimit);
+                    const { data, error } = await query;
 
-                    if (!error && data && data.length > 0) {
-                        renderLeaderboardRows(data);
-                        return;
+                    if (!error && data) {
+                        dataToDisplay = data;
                     }
                 } catch (e) {
-                    console.warn("جاري استخدام الكاش المحلي:", e);
+                    console.warn("استخدام الكاش المحلي للوحة الصدارة:", e);
                 }
             }
-            let board = JSON.parse(localStorage.getItem("devfest_prompt_battle_v3") || "[]");
-            renderLeaderboardRows(board);
+
+            if (dataToDisplay.length === 0) {
+                let localBoard = JSON.parse(localStorage.getItem("devfest_prompt_battle_v4") || "[]");
+                if (activeFilterMode === "round") {
+                    localBoard = localBoard.filter(item => item.round === activeRound);
+                }
+                dataToDisplay = localBoard.slice(0, activeLimit);
+            }
+
+            renderLeaderboardRows(dataToDisplay);
         }
 
         function renderLeaderboardRows(items) {
@@ -1017,7 +1334,99 @@
             renderLeaderboardFromCloud();
         }
 
-        // ================= 9. LANGUAGE TOGGLE =================
+        // ================= 12. ADMIN ROUNDS MANAGEMENT (SAFE - NO DELETE) =================
+        const ADMIN_PIN = "gdg2026"; // رمز الأدمن
+
+        function openAdminModal() {
+            playClickSound();
+            document.getElementById("admin-modal").classList.remove("hidden-screen");
+            document.getElementById("admin-login-box").classList.remove("hidden-screen");
+            document.getElementById("admin-controls-box").classList.add("hidden-screen");
+            document.getElementById("admin-pin-input").value = "";
+        }
+
+        function closeAdminModal() {
+            playClickSound();
+            document.getElementById("admin-modal").classList.add("hidden-screen");
+        }
+
+        function verifyAdminPin() {
+            const enteredPin = document.getElementById("admin-pin-input").value.trim();
+            if (enteredPin === ADMIN_PIN) {
+                playWinSound();
+                document.getElementById("admin-login-box").classList.add("hidden-screen");
+                document.getElementById("admin-controls-box").classList.remove("hidden-screen");
+                document.getElementById("admin-round-indicator").innerText = `الجولة: ${activeRound}`;
+                loadAdminAllRecords();
+            } else {
+                alert("رمز الدخول غير صحيح!");
+            }
+        }
+
+        // بدء جولة جديدة (تصفير العرض بدون حذف الداتابيز!)
+        function adminStartNextRound() {
+            playClickSound();
+            activeRound += 1;
+            localStorage.setItem("devfest_active_round", activeRound.toString());
+            document.getElementById("admin-round-indicator").innerText = `الجولة: ${activeRound}`;
+            
+            alert(`🎉 تم بدء الجولة #${activeRound} بنجاح!\nالآن الشاشة ستصفر وتستقبل المتسابقين الجدد، مع بقاء كل السجلات السابقة محفوظة ومؤرشفة في السحابة.`);
+            
+            renderLeaderboardFromCloud();
+            loadAdminAllRecords();
+        }
+
+        // تحديد رقم جولة يدوياً (للتنقل بين الجولات السابقة)
+        function adminSetRoundPrompt() {
+            const num = prompt("أدخل رقم الجولة التي تريد تفعيلها (مثلاً: 1 أو 2):", activeRound);
+            if (num && !isNaN(num)) {
+                activeRound = parseInt(num);
+                localStorage.setItem("devfest_active_round", activeRound.toString());
+                document.getElementById("admin-round-indicator").innerText = `الجولة: ${activeRound}`;
+                renderLeaderboardFromCloud();
+                loadAdminAllRecords();
+            }
+        }
+
+        // عرض كل السجلات في شاشة الأدمن
+        async function loadAdminAllRecords() {
+            const listDiv = document.getElementById("admin-records-list");
+            listDiv.innerHTML = "جاري جلب الأرشيف الكامل من السحابة...";
+
+            let records = [];
+            if (supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from('leaderboard')
+                        .select('*')
+                        .order('score', { ascending: false });
+                    if (!error && data) records = data;
+                } catch (e) { console.error(e); }
+            }
+
+            if (records.length === 0) {
+                records = JSON.parse(localStorage.getItem("devfest_prompt_battle_v4") || "[]");
+            }
+
+            document.getElementById("admin-total-records-count").innerText = `إجمالي المسجلين: ${records.length}`;
+
+            if (records.length === 0) {
+                listDiv.innerHTML = "<p style='color:#94a3b8; padding:10px;'>لا يوجد مشاركات مسجلة حالياً.</p>";
+                return;
+            }
+
+            listDiv.innerHTML = records.map((r, i) => `
+                <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:6px 10px; border-radius:8px; margin-bottom:4px; border:1px solid #e2e8f0;">
+                    <div>
+                        <strong>#${i+1} ${r.name}</strong> (${r.track}) 
+                        <span style="background:#e0f2fe; color:#0369a1; padding:1px 6px; border-radius:6px; font-size:10px; margin-right:4px;">جولة ${r.round || 1}</span>
+                    </div>
+                    <span style="color:var(--g-blue); font-weight:800;">${r.score} نقطة</span>
+                </div>
+            `).join("");
+        }
+
+        // ================= 13. LANGUAGE TOGGLE =================
         function toggleLang() {
             playClickSound();
             currentLang = (currentLang === "ar") ? "en" : "ar";
@@ -1044,11 +1453,18 @@
             document.getElementById("lbl-rub-form").innerText = t.rubForm;
             document.getElementById("lbl-again-btn").innerText = t.againBtn;
             document.getElementById("lbl-lang-switch").innerText = t.langSwitch;
+            document.getElementById("btn-mode-wheel").innerText = t.modeWheel;
+            document.getElementById("btn-mode-manual").innerText = t.modeManual;
+            document.getElementById("lbl-manual-prompt").innerText = t.manualPrompt;
+            document.getElementById("tab-round").innerText = t.tabRound;
+            document.getElementById("tab-all").innerText = t.tabAll;
 
+            renderManualTracks();
             renderLeaderboardFromCloud();
         }
 
-        // Init
+        // ================= INITIAL RUN =================
+        renderManualTracks();
         renderLeaderboardFromCloud();
     </script>
 </body>
