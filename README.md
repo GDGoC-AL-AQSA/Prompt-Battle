@@ -19,27 +19,44 @@ The platform turns prompt engineering from a passive concept into a competitive 
 
 ## 🔄 Interactive Workflow
 
-flowchart TD
-    Start["🌐 Enter Arena & Type Nickname"] --> ModeSelect{"Choose Challenge Mode"}
-    
-    ModeSelect -->|"🎲 Spin Wheel"| Wheel["Random Draw via Retina Canvas Wheel"]
-    ModeSelect -->|"🎯 Manual Choice"| Manual["Pick Track: AI, Security, Arch, Health, Biz, Edu"]
-    
-    Wheel --> MissionCard["📋 Mission Unlocked: Prompt Specs & Criteria"]
-    Manual --> MissionCard
-    
-    MissionCard --> Arena["⏱️ 3-Minute Battle Arena (Live Audio Timer)"]
-    
-    Arena --> Evaluator["⚡ AI Agent Evaluation Engine"]
-    
-    Evaluator --> Decision{"Anti-Gibberish Check"}
-    Decision -->|"❌ Gibberish / Too Short"| ZeroScore["Score: 0 Pts & Constructive Tips"]
-    Decision -->|"✅ Valid Engineering Prompt"| Rubric["Rubric Scoring (0 - 100 Pts)<br>Role + Specs + Constraints + Format"]
-    
-    Rubric --> CloudSync[("☁️ Supabase PostgreSQL Cloud Sync")]
-    ZeroScore --> CloudSync
-    
-    CloudSync --> Leaderboard["🏆 Live Leaderboard Display<br>(Current Round View OR All-Time Standings)"]
+> ### 1️⃣ Arena Entry & Registration 🌐
+> Competitor enters their nickname and joins the challenge lobby.
+> 
+> &nbsp;&nbsp;&nbsp;&nbsp;⬇️
+
+> ### 2️⃣ Challenge Mode Selection 🎯
+> Competitor unlocks their mission through one of two modes:
+> * **🎲 Spin the Wheel:** Randomized track selection via high-DPI Retina Canvas.
+> * **🎯 Manual Choice:** Direct selection from 6 specialized university tracks.
+> 
+> &nbsp;&nbsp;&nbsp;&nbsp;⬇️
+
+> ### 3️⃣ Mission Briefing 📋
+> The system unlocks specific engineering problem details, required features, and grading constraints.
+> 
+> &nbsp;&nbsp;&nbsp;&nbsp;⬇️
+
+> ### 4️⃣ The 3-Minute Battle Arena ⏱️
+> Active prompt drafting against a strict 180-second countdown with native Web Audio sound effects.
+> 
+> &nbsp;&nbsp;&nbsp;&nbsp;⬇️
+
+> ### 5️⃣ Automated AI Agent Evaluation ⚡
+> The heuristic engine audits the submitted prompt across 4 strict pillars (0–100 Pts):
+> * **Anti-Gibberish Check:** Random or short text (< 5 words) ➔ `Score: 0 Pts`
+> * **Role & Context (25 Pts)** + **Specs (25 Pts)** + **Constraints (25 Pts)** + **Output Format (25 Pts)**
+> 
+> &nbsp;&nbsp;&nbsp;&nbsp;⬇️
+
+> ### 6️⃣ Supabase Cloud Persistence ☁️
+> Verified scores and feedback are streamed instantly to the cloud PostgreSQL database and tagged with the active round.
+> 
+> &nbsp;&nbsp;&nbsp;&nbsp;⬇️
+
+> ### 7️⃣ Real-Time Leaderboard 🏆
+> Cross-device live score updates with instant toggle between:
+> * **🎯 Current Round View:** Shows only contenders in the active batch.
+> * **🌍 All-Time Standings:** Shows top scores from the entire festival day.
 
 ---
 
