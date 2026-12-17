@@ -1,5 +1,3 @@
-
-```markdown
 # ⚡ PROMPT BATTLE — GDGoC DevFest Gaza 2026
 ### Interactive AI Prompt Engineering Arena & Real-Time Cloud Leaderboard
 
@@ -222,4 +220,3 @@ Designed, engineered, and maintained by:
   <sub>Built with passion to empower the student developer community in Gaza 💙🇵🇸</sub><br>
   <sub>DevFest Gaza 2026 — Google Developer Groups on Campus Al-Aqsa University</sub>
 </div>
-```
