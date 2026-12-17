@@ -19,7 +19,6 @@ The platform turns prompt engineering from a passive concept into a competitive 
 
 ## 🔄 Interactive Workflow
 
-```mermaid
 flowchart TD
     Start["🌐 Enter Arena & Type Nickname"] --> ModeSelect{"Choose Challenge Mode"}
     
@@ -41,7 +40,6 @@ flowchart TD
     ZeroScore --> CloudSync
     
     CloudSync --> Leaderboard["🏆 Live Leaderboard Display<br>(Current Round View OR All-Time Standings)"]
-```
 
 ---
 
