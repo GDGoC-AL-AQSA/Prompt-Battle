@@ -1,206 +1,222 @@
 # ⚡ PROMPT BATTLE — GDGoC DevFest Gaza 2026
-### حلبة تحدي وصياغة الأوامر الهندسية للذكاء الاصطناعي
+### Interactive AI Prompt Engineering Arena & Real-Time Cloud Leaderboard
 
 [![GDGoC](https://img.shields.io/badge/GDGoC-Al--Aqsa%20University-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://github.com/GDGoC-AL-AQSA)
 [![Event](https://img.shields.io/badge/DevFest-Gaza%202026-EA4335?style=for-the-badge&logo=googlecloud&logoColor=white)](https://github.com/GDGoC-AL-AQSA)
 [![Database](https://img.shields.io/badge/Database-Supabase%20Cloud-34A853?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
-[![Status](https://img.shields.io/badge/Architecture-Client--Side%20SPA-FBBC04?style=for-the-badge&logo=javascript&logoColor=black)](#)
+[![Architecture](https://img.shields.io/badge/Architecture-Client--Side%20SPA-FBBC04?style=for-the-badge&logo=javascript&logoColor=black)](#)
+[![Deployment](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-22c55e?style=for-the-badge&logo=github&logoColor=white)](https://gdgoc-al-aqsa.github.io/Prompt-Battle/)
 
 ---
 
-## 📖 نظرة عامة (Overview)
+## 📖 Overview
 
-تطبيق **معركة الأوامر (Prompt Battle)** هو منصة تنافسية برمجية تفاعلية تم تطويرها خصيصاً لمهرجان **DevFest Gaza 2026** الذي نظمه نادي مطوري جوجل للطلبة (**GDG on Campus - جامعة الأقصى**).
+**Prompt Battle** is an interactive, gamified software platform designed and developed exclusively for **DevFest Gaza 2026**, organized by **Google Developer Groups on Campus (GDGoC) at Al-Aqsa University**.
 
-يهدف التحدي إلى ترسيخ مهارة **هندسة الأوامر (Prompt Engineering)** لدى الطلاب والمطورين من مختلف التخصصات، واختبار قدرتهم على توجيه نماذج الذكاء الاصطناعي لبناء حلول حقيقية وتأمينها خلال مؤقت زمني صارم (**3 دقائق**)، مع وجود محرك تقييم برمجيات ذكي (AI Evaluator Agent) يفحص جودة الأمر ويمنح نقاطاً فورية ويقوم برفعها لحظياً إلى **لوحة صدارة سحابية حية (Realtime Cloud Leaderboard)** مبنية على **Supabase**.
+The platform turns prompt engineering from a passive concept into a competitive technical arena. Competitors are given real-world technical problems and a strict **3-minute countdown** to craft precision-engineered prompts. An automated **AI Evaluator Agent** grades their input across core software engineering standards and streams results live to a cloud-synced **Supabase Leaderboard**.
 
 ---
 
-## 📸 معمل الصور والشاشات (Visual Showcase)
+## 🔄 Interactive Workflow
 
-> *تم التقاط الشاشات التفاعلية للعبة، بنية قاعدة البيانات، ولوحة الإدارة:*
+```mermaid
+flowchart TD
+    Start["🌐 Enter Arena & Type Nickname"] --> ModeSelect{"Choose Challenge Mode"}
+    
+    ModeSelect -->|"🎲 Spin Wheel"| Wheel["Random Draw via Retina Canvas Wheel"]
+    ModeSelect -->|"🎯 Manual Choice"| Manual["Pick Track: AI, Security, Arch, Health, Biz, Edu"]
+    
+    Wheel --> MissionCard["📋 Mission Unlocked: Prompt Specs & Criteria"]
+    Manual --> MissionCard
+    
+    MissionCard --> Arena["⏱️ 3-Minute Battle Arena (Live Audio Timer)"]
+    
+    Arena --> Evaluator["⚡ AI Agent Evaluation Engine"]
+    
+    Evaluator --> Decision{"Anti-Gibberish Check"}
+    Decision -->|"❌ Gibberish / Too Short"| ZeroScore["Score: 0 Pts & Constructive Tips"]
+    Decision -->|"✅ Valid Engineering Prompt"| Rubric["Rubric Scoring (0 - 100 Pts)<br>Role + Specs + Constraints + Format"]
+    
+    Rubric --> CloudSync[("☁️ Supabase PostgreSQL Cloud Sync")]
+    ZeroScore --> CloudSync
+    
+    CloudSync --> Leaderboard["🏆 Live Leaderboard Display<br>(Current Round View OR All-Time Standings)"]
+
+---
+
+## 📸 Visual Showcase
 
 <div align="center">
 
-### 1. واجهة البداية وعجلة الحظ التفاعلية فائقة الدقة (Lobby & Retina Wheel)
-![واجهة البداية وعجلة الحظ](IMG1.png)
-*`IMG1.png` — الشاشة الرئيسية وعجلة الحظ لفرز التحديات عشوائياً بدقة Retina عالية.*
+### 1. Main Lobby & High-DPI Retina Wheel
+![Main Lobby & Retina Wheel](IMG1.png)
+*`IMG1.png` — Main lobby featuring the high-resolution vector canvas wheel for randomized track selection.*
 
 ---
 
-### 2. نظام الاختيار اليدوي للتخصصات (Manual Track Picker)
-![الاختيار اليدوي للتخصصات](IMG2.png)
-*`IMG2.png` — ميزة اختيار التخصص يدوياً للطلاب من خارج البرمجة (عمارة، صيدلة، تربية، ريادة).*
+### 2. Multi-Disciplinary Manual Track Selector
+![Manual Track Selection](IMG2.png)
+*`IMG2.png` — Manual track cards tailored for diverse university faculties.*
 
 ---
 
-### 3. ساحة المعركة والمؤقت التنازلي الحركي (The 3-Minute Arena)
-![ساحة التحدي والمؤقت](IMG3.png)
-*`IMG3.png` — ساحة كتابة البرومبت، بطاقة تفاصيل المهمة، وعداد الـ 180 ثانية.*
+### 3. The 3-Minute Battle Arena & Dynamic Timer
+![Battle Arena](IMG3.png)
+*`IMG3.png` — Real-time countdown timer, live character counter, and prompt workspace.*
 
 ---
 
-### 4. محرك التقييم الذكي وتفصيل الدرجات (AI Agent Evaluation & Rubric)
-![شاشة النتائج والتقييم](IMG4.png)
-*`IMG4.png` — النتيجة الصارمة من 100، كشف الهبد (Anti-Gibberish)، وتفصيل المعايير الأربعة.*
+### 4. AI Agent Evaluation & Strict Rubric Breakdown
+![Score Breakdown](IMG4.png)
+*`IMG4.png` — Objective scoring out of 100, anti-gibberish detection, and technical feedback.*
 
 ---
 
-### 5. لوحة الصدارة السحابية الحية (Live Cloud Leaderboard)
-![لوحة الصدارة الحية](IMG5.png)
-*`IMG5.png` — لوحة الشرف المتصلة لحظياً بسحابة Supabase مع إمكانية التبديل بين الجولة والترتيب العام.*
+### 5. Real-Time Cloud-Synced Leaderboard
+![Live Leaderboard](IMG5.png)
+*`IMG5.png` — Instant cross-device score display powered by Supabase Cloud.*
 
 ---
 
-### 6. لوحة تحكم المنظمين وإدارة الجولات (Secret Admin Dashboard)
-![لوحة تحكم الأدمن السرية](IMG6.png)
-*`IMG6.png` — نافذة الإدارة المحمية برمز PIN لبدء جولات جديدة وتصفير الشاشة بدون مسح السجلات.*
+### 6. PIN-Protected Admin Panel & Rounds Management
+![Admin Dashboard](IMG6.png)
+*`IMG6.png` — Secret organizer modal for managing tournament rounds without data loss.*
 
 ---
 
-### 7. بنية وتدفق البيانات في سحابة Supabase (Supabase Architecture)
-![جدول البيانات السحابي](IMG7.png)
-*`IMG7.png` — استعراض جدول `leaderboard` السحابي ووجود عمود الجولة `round` لحفظ كامل الأرشيف.*
+### 7. Supabase Cloud Database Architecture
+![Supabase Database](IMG7.png)
+*`IMG7.png` — Relational `leaderboard` table schema with round tracking.*
 
 ---
 
-### 8. التصميم المتجاوب ودعم اللغتين (Responsive Mobile & Bilingual Toggle)
-![التوافق مع الموبايل واللغات](IMG8.png)
-*`IMG8.png` — دعم كامل للهواتف الذكية وتقليب اتجاه النصوص لحظياً بين (العربية RTL والإنجليزية LTR).*
+### 8. Full Mobile Responsiveness & Instant Bilingual Toggle
+![Mobile & Language Toggle](IMG8.png)
+*`IMG8.png` — Seamless switching between English (LTR) and Arabic (RTL) interfaces.*
 
 </div>
 
 ---
 
-## 🔄 مسار وسير عمل اللعبة (Game Workflow)
+## 🌟 Key Technical Features
 
-```
-                       [ 🌐 الدخول للمنصة ]
-                                 │
-                ┌────────────────┴────────────────┐
-                ▼                                 ▼
-      [ 🎲 تدوير عجلة الحظ ]             [ 🎯 اختيار التخصص يدوياً ]
-   (فرز عشوائي عبر Canvas)            (برمجة، أمان، عمارة، صيدلة، ريادة، تعليم)
-                └────────────────┬────────────────┘
-                                 │
-                                 ▼
-                   [ 🚀 كشف تفاصيل المهمة المطلوبة ]
-                                 │
-                                 ▼
-             [ ⏱️ دخول حلبة التحدي (مؤقت تنازلي 3 دقائق) ]
-         - كتابة البرومبت الهندسي مع فحص عدد الأحرف والكلمات
-         - إدخال شروط الأمان، القيود (Constraints)، وصيغة المخرج
-                                 │
-                                 ▼
-          [ ⚡ فحص الأمر آلياً عبر AI Evaluator Engine ]
-      ┌──────────────────────────┴──────────────────────────┐
-      ▼                                                     ▼
-[ ❌ كلام عشوائي / هبد ]                             [ ✅ برومبت هندسي منظم ]
-(أقل من 5 كلمات / نصوص مكررة)                         (تقييم تفصيلي من 100 نقطة)
- ↳ النتيجة: 0 فوري + توجيهات                            ↳ Role (25) + Specs (25) +
-                                                          Constraints (25) + Format (25)
-                                                            │
-                                                            ▼
-                                          [ ☁️ حفظ النتيجة سحابياً في Supabase ]
-                                          (مربوطة برقم الجولة الحالية Active Round)
-                                                            │
-                                                            ▼
-                                           [ 🏆 تحديث لوحة الصدارة الحية ]
-                                           - خيار عرض: الجولة الحالية
-                                           - خيار عرض: الترتيب العام الشامل
-```
+### 1. Real-Time Cloud Database Integration (Supabase)
+* **Live Cross-Device Sync:** Powered by **Supabase PostgreSQL** via official REST endpoints. Scores submitted from attendee smartphones or kiosk laptops appear instantly across all projector screens.
+* **Offline-First Resilience:** Engineered with a fault-tolerant fallback mechanism. If venue internet drops, the system seamlessly routes score persistence to browser `localStorage` without interruption.
+* **Client-Side Security:** Built using the public anonymous publishable key (`sb_publishable_...`) with open insert/read policies, eliminating the need to expose private server secrets.
 
----
+### 2. Non-Destructive Rounds Management (Soft-Reset System)
+* **Zero Data Loss:** Traditional systems clear screens by executing destructive database `DELETE` queries. Prompt Battle introduces an enterprise **Rounds Architecture**.
+* **Batch Segmentation:** Organizers can trigger `Start Next Round` via the admin dashboard. The active round counter increments (`round = round + 1`), clearing the active display for the next batch of students while keeping past records safely archived in the cloud.
+* **Dual-View Leaderboard:**
+  * **Current Round View (`🎯`):** Displays only players in the active tournament batch.
+  * **All-Time Standings (`🌍`):** Aggregates and ranks every competitor from the entire day to determine grand prize winners.
+* **Protected Admin Modal:** Restricted via secure PIN code (`gdg2026`) directly from the UI.
 
-## 🌟 الميزات الهندسية والتقنية (Core Technical Features)
+### 3. Strict Heuristic AI Evaluator & Anti-Gibberish Engine
+* **True Zero Baseline:** Starts grading at 0 points. Random text (e.g., `asdasdasd`) or submissions under 5 words are immediately flagged, resulting in a strict zero score.
+* **Standardized 4-Pillar Engineering Rubric (100 Pts Total):**
+  * `Role & Persona (25 Pts)`: Detects senior engineering personas and contextual definitions.
+  * `Task & Specifications (25 Pts)`: Evaluates depth, clarity, and feature requirements.
+  * `Constraints & Security (25 Pts)`: Rewards explicit security handling (SQLi, sanitization), responsiveness, and edge-case boundaries.
+  * `Output Format (25 Pts)`: Audits explicit constraints on delivery format (JSON, single-file HTML, markdown).
 
-### 1. تكامل البيانات السحابية (Supabase Real-Time Integration)
-* **المزامنة اللحظية:** بدلاً من الاكتفاء بالتخزين المحلي للجهاز الواحد، تم ربط اللعبة بمشروع سحابي عبر **Supabase Database (PostgreSQL)** باستخدام المفتاح العام الآمن (`Publishable Key`).
-* **مزامنة متعددة الأجهزة:** أي متسابق يلعب من هاتفه أو على أجهزة الكورنر، تظهر درجاته لحظياً على الشاشات الكبيرة في الصالة.
-* **مرونة الطوارئ (Offline Fallback):** تم بناء الكود بنظام حماية ذاتي؛ فإذا انقطع الإنترنت أو واجه الاتصال السحابي أي عائق، يتحول النظام تلقائياً للتخزين المحلي (`localStorage`) لضمان عدم توقف الفعالية في قطاع غزة مطلقاً.
+### 4. Zero-Asset Sound Synthesizer (Web Audio API)
+* Uses the native browser **Web Audio API** to synthesize all sound effects mathematically in real-time.
+* Generates crisp wheel tick sounds, tactile button clicks, and celebration chimes without loading external `.mp3` files, ensuring 100% offline audio reliability.
 
-### 2. نظام إدارة الجولات والأرشفة الذكية (Non-Destructive Rounds System)
-* **تجاوز الحذف الفيزيائي (No Hard Deletes):** تم تصميم لوحة الإدارة بحيث لا تحذف أي بيانات مسجلة في السحابة نهائياً.
-* **إدارة دفعات المتسابقين:** تتيح لوحة التحكم السرية للمنظمين الضغط على **"بدء جولة جديدة"**، فيقوم التطبيق برفع عداد الجولة (`round = round + 1`) وتصفير لوحة الصدارة على الشاشة للدفعة القادمة، مع حفظ نتائج الدفعة السابقة في السحابة بأمان تام.
-* **الترتيب العام الشامل (All-Time Leaderboard):** إمكانية التبديل بضغطة زر بين عرض (نتائج الجولة الحالية) أو (أفضل نتائج اليوم كاملاً) لاختيار المكرمين في الحفل الختامي للمهرجان.
-* **حماية الإدارة (Security PIN):** نافذة الإدارة محمية برمز وصول سري خاص بالمنظمين (`gdg2026`).
+### 5. Multi-Disciplinary Mission Bank
+Supports 6 diverse university tracks:
+1. 🤖 **AI & Autonomous Agents:** Building Python pipelines and research agents.
+2. 🛡️ **Cybersecurity:** Auditing login scripts against SQL Injection and data leaks.
+3. 🏛️ **Architecture & Sustainable Design:** Designing climate-resilient, solar-efficient concepts.
+4. 💊 **Pharmacy & Clinical Health:** Building drug-to-drug interaction checkers.
+5. 💼 **Business & Freelance Proposals:** Engineering high-converting proposals for Upwork/Fiverr.
+6. 🎓 **Education & Gamified Learning:** Developing gamified STEM lesson plans.
 
-### 3. بنك التحديات متعدد التخصصات (Multi-Disciplinary Mission Bank)
-لضمان مشاركة جميع كليات وطلبة الجامعة، تشمل المسابقة 6 مسارات تخصصية:
-1. 💻 **AI & Autonomous Agents:** بناء وتوجيه الوكلاء الأذكياء بالبايثون.
-2. 🛡️ **Cybersecurity & Safe Prompting:** فحص الأكواد واكتشاف ثغرات الـ SQLi وتأمين الأنظمة.
-3. 🏛️ **Architecture & Sustainable Design:** توليد مفاهيم معمارية مستدامة ومقاومة للمناخ.
-4. 💊 **Pharmacy & Clinical Health:** بناء أدوات فحص التداخلات الدوائية والجرعات السريرية.
-5. 💼 **Business & Freelance Proposals:** كتابة عروض مقنعة لمنصات العمل الحر العالمية (Upwork).
-6. 🎓 **Education & Gamified Learning:** تصميم خطط تدريس وتلعيب المناهج الدراسية.
-
-### 4. محرك التقييم الاستدلالي الصارم (Strict Heuristic Evaluation Engine)
-* يبدأ التقييم الحسابي من **صفر صريح**، ولا يمنح درجات مجانية.
-* **كاشف النصوص العشوائية (Anti-Gibberish):** يفحص تكرار الحروف، طول النص، وعدد الكلمات المفيدة.
-* **مصفوفة المعايير (Rubric Breakdown - 100 Pts):**
-  * `Role & Persona (25 Pts)`: قياس مدى نجاح المتسابق في تحديد اختصاص وهوية الـ AI.
-  * `Task & Specifications (25 Pts)`: وضوح وعمق المتطلبات المطلوبة.
-  * `Constraints & Security (25 Pts)`: شروط التحقق من الأخطاء، معالجة الاستثناءات، والأمان.
-  * `Output Format (25 Pts)`: تحديد قيود المخرجات بدقة (Single file, JSON, Table).
-
-### 5. هندسة الصوت ورسومات الشاشات فائقة الدقة (Audio & Visual Engineering)
-* **مؤثرات صوتية بدون ملفات (Web Audio API):** توليد ترددات التكتكة (Tick)، نقر الأزرار (Click)، ونغمة الفوز رياضياً عبر المتصفح لضمان عملها أوفلاين دون تنزيل ملفات MP3 خارجية.
-* **عجلة الحظ فائقة الوضوح (Retina Wheel):** حساب كثافة البكسل للشاشات (`devicePixelRatio`) لرسم خطوط العجلة على عنصر HTML5 Canvas بدقة متناهية وبدون أي غباش.
+### 6. Full Bilingual Architecture (English & Arabic)
+* Features an instant top-nav language toggle.
+* Automatically mirrors the entire layout and typography between **English (LTR)** and **Arabic (RTL)** with specialized typography (Cairo & Plus Jakarta Sans).
 
 ---
 
-## 🛠️ البنية التقنية (Tech Stack)
+## 🛠️ Architecture & Tech Stack
 
-| المجال | التقنية المستخدمة | الوصف والدور |
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    PROMPT BATTLE SPA                        │
+│                                                             │
+│   ┌───────────────┐   ┌─────────────────┐   ┌───────────┐   │
+│   │    HTML5      │   │ Pure Inline CSS │   │ VanillaJS │   │
+│   │  (Semantic)   │   │  (Zero-CDN CSS) │   │  (ES6+)   │   │
+│   └───────────────┘   └─────────────────┘   └───────────┘   │
+│                                                             │
+│   ┌─────────────────────────┐   ┌───────────────────────┐   │
+│   │   Web Audio API Engine  │   │  Canvas Confetti Engine│  │
+│   └─────────────────────────┘   └───────────────────────┘   │
+└──────────────────────────────┬──────────────────────────────┘
+                               │ HTTPS REST
+                               ▼
+               ┌───────────────────────────────┐
+               │    Supabase Cloud Backend     │
+               │  - PostgreSQL Realtime Table  │
+               │  - Schema: id, name, score,   │
+               │    track, round, created_at   │
+               └───────────────────────────────┘
+```
+
+| Component | Technology | Rationale & Functionality |
 | :--- | :--- | :--- |
-| **Frontend Core** | HTML5 Semantic | بناء هيكل الواجهات والشاشات المتجاوبة |
-| **Styling** | Pure Embedded CSS3 | تصميم متكامل 100% بدون أي اعتماديات أو مكتبات خارجية قد تفشل أوفلاين |
-| **Programming** | Vanilla JavaScript (ES6+) | برمجة المحرك المنطقي، المؤقتات، وعجلة الحظ |
-| **Cloud Database** | Supabase (PostgreSQL) | السجل السحابي اللحظي لحفظ وتحديث النتائج المباشرة |
-| **Audio Engine** | Web Audio API | توليد الترددات الصوتية التفاعلية محلياً عبر المتصفح |
-| **Effects** | Canvas Confetti | إطلاق مؤثرات الاحتفال البصرية عند تحقيق سكور عالي |
-| **Typography** | Google Fonts (Cairo & Plus Jakarta) | خطوط عصرية تدعم العربية والإنجليزية بانسجام كامل |
+| **Core Structure** | HTML5 Semantic Elements | Accessible and responsive foundation |
+| **Styling Engine** | Self-Contained CSS3 | Pure embedded styling guaranteeing zero render failures offline |
+| **Logic & State** | Vanilla JavaScript (ES6+) | Fast client-side execution without build-step overhead |
+| **Database** | Supabase (PostgreSQL) | Low-latency cloud persistence and real-time score streaming |
+| **Sound Engine** | Web Audio API | Zero-download mathematical waveform sound synthesis |
+| **Visual Canvas** | HTML5 Canvas (Retina 2x) | Sharp vector-rendered spinning wheel calibrated for high-DPI screens |
 
 ---
 
-## 🚀 طريقة التشغيل والنشر (How to Run & Deploy)
+## 🚀 How to Run & Deploy
 
-### التشغيل المحلي (Local Development):
-1. قم باستنساخ المستودع (Clone the repo):
+### Local Development:
+1. Clone the repository:
    ```bash
    git clone https://github.com/GDGoC-AL-AQSA/Prompt-Battle.git
    ```
-2. ادخل إلى المجلد وافتح ملف `index.html` في أي متصفح مباشرة، أو عبر إضافة **Live Server** في VS Code:
+2. Navigate to the project folder:
    ```bash
    cd Prompt-Battle
-   # افتح index.html بنقرتين فقط!
    ```
+3. Open `index.html` in your browser, or launch it with the VS Code **Live Server** extension.
 
-### النشر السحابي المجاني (GitHub Pages Deployment):
-1. ارفع المشروع إلى مستودع عام (Public Repository) على GitHub.
-2. توجه إلى **Settings** ➡️ **Pages**.
-3. تحت قسم **Build and deployment**، اختر فرع `main` والمجلد `/root` واضغط **Save**.
-4. سيعمل الرابط الدائم في ثوانٍ:
-   `https://gdgoc-al-aqsa.github.io/Prompt-Battle/`
+### Cloud Deployment (GitHub Pages):
+1. Push `index.html` and your screenshots to your public repository on GitHub.
+2. In your repo, go to **Settings** ➡️ **Pages**.
+3. Under **Branch**, select `main` and root directory `/`, then click **Save**.
+4. Your application will be live at:
+   ```
+   https://gdgoc-al-aqsa.github.io/Prompt-Battle/
+   ```
 
 ---
 
-## 👩‍💻 فريق التطوير والإشراف (Lead Developer)
+## 👩‍💻 Lead Developer & Project Leadership
 
-تم تصميم وتطوير هذه المنصة بالكامل بواسطة:
+Designed, engineered, and maintained by:
 
-<div align="right">
+<div align="left">
 
-**م. ديمة المقادمة | Deema AL-Maqadma**  
-* **الدور القيادي:** قائد الفريق التقني وعضو الفريق الرئيسي (Technical Team Lead & Core Team Member)  
-* **المؤسسة:** نادي مطوري جوجل للطلبة — جامعة الأقصى (GDG on Campus - Al-Aqsa University)  
-* **الملف الشخصي على GitHub:** [👉 @Deema-AL-Maqadma](https://github.com/Deema-AL-Maqadma)
+### **Eng. Deema AL-Maqadma**
+* **Role:** Technical Team Lead & Core Team Member  
+* **Organization:** Google Developer Groups on Campus (GDGoC) — Al-Aqsa University  
+* **GitHub Profile:** [👉 @Deema-AL-Maqadma](https://github.com/Deema-AL-Maqadma)
 
 </div>
 
 ---
 
 <div align="center">
-  <sub>صُنعت بحب وشغف تقني لدعم وتمكين مجتمع مطوري غزة 💙🇵🇸</sub>  
+  <sub>Built with passion to empower the student developer community in Gaza 💙🇵🇸</sub><br>
   <sub>DevFest Gaza 2026 — Google Developer Groups on Campus Al-Aqsa University</sub>
 </div>
+```
