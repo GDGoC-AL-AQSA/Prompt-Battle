@@ -1,3 +1,5 @@
+
+```markdown
 # ⚡ PROMPT BATTLE — GDGoC DevFest Gaza 2026
 ### Interactive AI Prompt Engineering Arena & Real-Time Cloud Leaderboard
 
@@ -41,6 +43,7 @@ flowchart TD
     ZeroScore --> CloudSync
     
     CloudSync --> Leaderboard["🏆 Live Leaderboard Display<br>(Current Round View OR All-Time Standings)"]
+```
 
 ---
 
