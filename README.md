@@ -65,49 +65,53 @@ The platform turns prompt engineering from a passive concept into a competitive 
 <div align="center">
 
 ### 1. Main Lobby & High-DPI Retina Wheel
-![Main Lobby & Retina Wheel](IMG1.png)
-*`IMG1.png` — Main lobby featuring the high-resolution vector canvas wheel for randomized track selection.*
+![Main Lobby & Retina Wheel](IMG1.jpg)
+![Main Lobby & Retina Wheel](IMG3.jpg)
+*Main lobby featuring the high-resolution vector canvas wheel for randomized track selection.*
 
 ---
 
 ### 2. Multi-Disciplinary Manual Track Selector
-![Manual Track Selection](IMG2.png)
-*`IMG2.png` — Manual track cards tailored for diverse university faculties.*
+![Manual Track Selection](IMG2.jpg)
+*Manual track cards tailored for diverse university faculties.*
 
 ---
 
 ### 3. The 3-Minute Battle Arena & Dynamic Timer
-![Battle Arena](IMG3.png)
-*`IMG3.png` — Real-time countdown timer, live character counter, and prompt workspace.*
+![Battle Arena](IMG4.jpg)
+![Battle Arena](IMG5.jpg)
+![Battle Arena](IMG7.jpg)
+*Real-time countdown timer, live character counter, and prompt workspace.*
 
 ---
 
 ### 4. AI Agent Evaluation & Strict Rubric Breakdown
-![Score Breakdown](IMG4.png)
-*`IMG4.png` — Objective scoring out of 100, anti-gibberish detection, and technical feedback.*
+![Score Breakdown](IMG8.jpg)
+*Objective scoring out of 100, anti-gibberish detection, and technical feedback.*
 
 ---
 
 ### 5. Real-Time Cloud-Synced Leaderboard
-![Live Leaderboard](IMG5.png)
-*`IMG5.png` — Instant cross-device score display powered by Supabase Cloud.*
+![Live Leaderboard](IMG10.jpg)
+*Instant cross-device score display powered by Supabase Cloud.*
 
 ---
 
 ### 6. PIN-Protected Admin Panel & Rounds Management
-![Admin Dashboard](IMG6.png)
-*`IMG6.png` — Secret organizer modal for managing tournament rounds without data loss.*
+![Admin Dashboard](IMG9.jpg)
+![Admin Dashboard](IMG6.jpg)
+*Secret organizer modal for managing tournament rounds without data loss.*
 
 ---
 
 ### 7. Supabase Cloud Database Architecture
-![Supabase Database](IMG7.png)
-*`IMG7.png` — Relational `leaderboard` table schema with round tracking.*
+![Supabase Database](IMG11.jpg)
+*Relational `leaderboard` table schema with round tracking.*
 
 ---
 
 ### 8. Full Mobile Responsiveness & Instant Bilingual Toggle
-![Mobile & Language Toggle](IMG8.png)
+![Mobile & Language Toggle](IMG12.jpg)
 *`IMG8.png` — Seamless switching between English (LTR) and Arabic (RTL) interfaces.*
 
 </div>
