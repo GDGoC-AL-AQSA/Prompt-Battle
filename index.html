@@ -3,18 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>معركة الأوامر | Prompt Battle — GDGoC DevFest</title>
-    <!-- خط القاهرة الرسمي -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <title>PROMPT BATTLE — GDGoC DevFest</title>
+    <!-- خطوط جوجل الرسمية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- مكتبة الاحتفال -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- مكتبة Supabase الرسمية -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
-        /* ================= BASE STYLES ================= */
         :root {
             --g-blue: #4285F4;
             --g-red: #EA4335;
             --g-yellow: #FBBC04;
             --g-green: #34A853;
+            --g-purple: #8B5CF6;
+            --g-teal: #0D9488;
             --slate-900: #0f172a;
             --slate-700: #334155;
             --slate-500: #64748b;
@@ -26,7 +30,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+            font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
         }
 
         body {
@@ -38,12 +42,11 @@
             justify-content: space-between;
         }
 
-        /* حماية حتمية لإخفاء الشاشات */
         .hidden-screen {
             display: none !important;
         }
 
-        /* ================= HEADER ================= */
+        /* Top Header */
         .header {
             background: #ffffff;
             border-bottom: 4px solid;
@@ -55,23 +58,38 @@
             box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
 
-        .header-title {
+        .header-title-box {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .header-badge {
+        .app-title-motion {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            color: var(--slate-900);
+            display: inline-block;
+            animation: softPulse 3s infinite ease-in-out;
+        }
+
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); color: var(--g-blue); }
+        }
+
+        .devfest-tag {
             background: #eff6ff;
             color: var(--g-blue);
             font-size: 11px;
             font-weight: 800;
-            padding: 3px 8px;
+            padding: 3px 10px;
             border-radius: 20px;
             border: 1px solid #bfdbfe;
         }
 
-        .lang-btn {
+        .btn-toggle {
             background: #ffffff;
             border: 2px solid #e2e8f0;
             padding: 6px 14px;
@@ -82,15 +100,14 @@
             transition: all 0.2s;
         }
 
-        .lang-btn:hover {
-            background: #f8fafc;
+        .btn-toggle:hover {
             border-color: var(--g-blue);
+            background: #f8fafc;
         }
 
-        /* ================= CONTAINER & CARDS ================= */
         .main-container {
-            max-width: 820px;
-            margin: 24px auto;
+            max-width: 860px;
+            margin: 20px auto;
             padding: 0 16px;
             width: 100%;
             flex-grow: 1;
@@ -100,30 +117,28 @@
             background: #ffffff;
             border: 2px solid #e2e8f0;
             border-radius: 24px;
-            padding: 30px;
+            padding: 26px;
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
             text-align: center;
         }
 
-        /* ================= STEP INSTRUCTIONS (نفس ثيم Bug Hunt) ================= */
         .steps-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 12px;
-            margin: 24px 0;
-            text-align: right;
+            margin: 20px 0;
+            text-align: start;
         }
 
         .step-card {
-            padding: 16px;
+            padding: 14px;
             border-radius: 16px;
             border: 2px solid #0f172a;
-            position: relative;
         }
 
-        .step-number {
-            width: 26px;
-            height: 26px;
+        .step-num {
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
             border: 2px solid #0f172a;
             background: #ffffff;
@@ -131,31 +146,30 @@
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 13px;
-            margin-bottom: 8px;
+            font-size: 12px;
+            margin-bottom: 6px;
         }
 
         .step-blue { background-color: #dbeafe; }
         .step-pink { background-color: #ffe4e6; }
         .step-yellow { background-color: #fef3c7; }
 
-        .step-text {
+        .step-txt {
             font-size: 12px;
             font-weight: 700;
             color: #1e293b;
-            line-height: 1.5;
+            line-height: 1.4;
         }
 
-        /* ================= FORM ELEMENTS ================= */
         .input-group {
             max-width: 440px;
-            margin: 0 auto 20px auto;
-            text-align: right;
+            margin: 0 auto 16px auto;
+            text-align: start;
         }
 
         .input-label {
             display: block;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 800;
             margin-bottom: 6px;
             color: var(--slate-700);
@@ -177,15 +191,73 @@
             box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.15);
         }
 
-        /* ================= WHEEL OF FORTUNE ================= */
-        .wheel-wrapper {
-            position: relative;
-            width: 260px;
-            height: 260px;
-            margin: 15px auto;
+        /* Mode Selector Tabs (عجلة أم يدوي) */
+        .mode-selector {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            border: 1px solid #e2e8f0;
         }
 
-        .wheel-pointer {
+        .mode-btn {
+            border: none;
+            padding: 8px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            background: transparent;
+            color: var(--slate-500);
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: #ffffff;
+            color: var(--slate-900);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        /* Manual Track Cards Grid */
+        .manual-tracks-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px auto;
+            max-width: 600px;
+        }
+
+        .track-select-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 12px 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .track-select-card:hover {
+            border-color: var(--g-blue);
+            background: #eff6ff;
+            transform: translateY(-2px);
+        }
+
+        .track-select-card.selected {
+            border-color: var(--g-blue);
+            background: #dbeafe;
+        }
+
+        /* Wheel Styles */
+        .wheel-box {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 10px auto;
+        }
+
+        .wheel-needle {
             position: absolute;
             top: -12px;
             left: 50%;
@@ -194,14 +266,16 @@
             height: 0;
             border-left: 14px solid transparent;
             border-right: 14px solid transparent;
-            border-top: 22px solid #0f172a;
+            border-top: 24px solid #0f172a;
             z-index: 10;
         }
 
         #wheelCanvas {
+            width: 280px;
+            height: 280px;
             border-radius: 50%;
             border: 4px solid #ffffff;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
         }
 
         .btn-action {
@@ -210,7 +284,7 @@
             border: none;
             padding: 14px 28px;
             border-radius: 16px;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 800;
             cursor: pointer;
             width: 100%;
@@ -224,10 +298,6 @@
             transform: translateY(-1px);
         }
 
-        .btn-action:active {
-            transform: scale(0.98);
-        }
-
         .btn-spin {
             background: #0f172a;
             box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
@@ -235,8 +305,17 @@
             padding: 10px 24px;
         }
 
-        /* ================= BATTLE ARENA ================= */
-        .top-arena-bar {
+        .mission-ready-banner {
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+            border-radius: 20px;
+            padding: 18px;
+            text-align: start;
+            margin-top: 15px;
+        }
+
+        /* Battle Arena */
+        .arena-top {
             background: #ffffff;
             border: 2px solid #e2e8f0;
             border-radius: 18px;
@@ -244,27 +323,18 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
-        .timer-badge {
+        .timer-box {
             background: #fee2e2;
             color: #dc2626;
             border: 2px solid #f87171;
-            padding: 6px 16px;
+            padding: 6px 14px;
             border-radius: 14px;
             font-weight: 900;
             font-size: 18px;
             font-family: monospace;
-        }
-
-        .mission-box {
-            background: #f0fdf4;
-            border: 2px solid #86efac;
-            border-radius: 20px;
-            padding: 20px;
-            text-align: right;
-            margin-bottom: 20px;
         }
 
         .prompt-textarea {
@@ -272,7 +342,7 @@
             height: 180px;
             border: 2px solid #cbd5e1;
             border-radius: 18px;
-            padding: 16px;
+            padding: 14px;
             font-size: 14px;
             line-height: 1.6;
             font-family: monospace;
@@ -284,7 +354,7 @@
             border-color: var(--g-blue);
         }
 
-        /* ================= RESULT SCREEN ================= */
+        /* Result & Score */
         .score-circle {
             width: 130px;
             height: 130px;
@@ -295,11 +365,11 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            margin: 20px auto;
+            margin: 16px auto;
         }
 
-        .score-num {
-            font-size: 38px;
+        .score-val {
+            font-size: 40px;
             font-weight: 900;
             color: var(--g-blue);
             line-height: 1;
@@ -309,14 +379,14 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 10px;
-            margin: 20px 0;
-            text-align: right;
+            margin: 16px 0;
+            text-align: start;
         }
 
-        .rubric-item {
+        .rubric-card {
             background: #f8fafc;
             border: 2px solid #e2e8f0;
-            padding: 12px;
+            padding: 10px;
             border-radius: 14px;
         }
 
@@ -324,138 +394,257 @@
             background: #f8fafc;
             border: 2px dashed #cbd5e1;
             border-radius: 16px;
-            padding: 16px;
-            text-align: right;
-            font-size: 13px;
+            padding: 14px;
+            text-align: start;
+            font-size: 12px;
             line-height: 1.8;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
-        /* ================= LEADERBOARD ================= */
-        .leaderboard-table {
+        /* Leaderboard Controls & Table */
+        .lb-filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .lb-toggle-tabs {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 3px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .lb-tab-btn {
+            border: none;
+            padding: 5px 12px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            background: transparent;
+            color: var(--slate-500);
+            transition: all 0.2s;
+        }
+
+        .lb-tab-btn.active {
+            background: var(--g-blue);
+            color: #ffffff;
+        }
+
+        .lb-limit-select {
+            padding: 4px 8px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 11px;
+            font-weight: 700;
+            background: #ffffff;
+            outline: none;
+        }
+
+        .lb-table {
             width: 100%;
             border-collapse: separate;
             border-spacing: 0 6px;
-            margin-top: 10px;
-            text-align: right;
+            margin-top: 4px;
+            text-align: start;
         }
 
-        .leaderboard-table th {
-            padding: 8px 12px;
+        .lb-table th {
+            padding: 6px 10px;
             font-size: 11px;
             color: var(--slate-500);
         }
 
-        .leaderboard-row {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-        }
-
-        .leaderboard-row td {
-            padding: 10px 12px;
-            font-size: 13px;
+        .lb-table td {
+            padding: 8px 10px;
+            font-size: 12px;
             font-weight: 700;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
         }
 
-        /* ================= FOOTER ================= */
+        .lb-table tr td:first-child { border-radius: 0 10px 10px 0; border-right: 1px solid #e2e8f0; }
+        .lb-table tr td:last-child { border-radius: 10px 0 0 10px; border-left: 1px solid #e2e8f0; }
+
+        /* Admin Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: 24px;
+            max-width: 540px;
+            width: 90%;
+            padding: 24px;
+            border: 2px solid #0f172a;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+            text-align: start;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
         .footer {
             text-align: center;
-            padding: 16px;
-            font-size: 12px;
+            padding: 14px 24px;
+            font-size: 11px;
             color: var(--slate-500);
             background: #ffffff;
             border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-lock-btn {
+            background: none;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            opacity: 0.4;
+            transition: opacity 0.2s;
+        }
+
+        .admin-lock-btn:hover {
+            opacity: 1;
         }
 
         @media (max-width: 640px) {
             .steps-grid { grid-template-columns: 1fr; }
+            .manual-tracks-grid { grid-template-columns: 1fr 1fr; }
             .rubric-grid { grid-template-columns: 1fr 1fr; }
+            .lb-filter-bar { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Top Navbar -->
+    <!-- Header -->
     <header class="header">
-        <div class="header-title">
+        <div class="header-title-box">
             <span style="font-size: 24px;">⚡</span>
             <div>
-                <strong id="ui-app-name" style="font-size: 16px;">معركة الأوامر</strong>
-                <span class="header-badge">DevFest Gaza</span>
+                <h1 class="app-title-motion">PROMPT BATTLE</h1>
+                <span class="devfest-tag">DevFest Gaza 2026</span>
             </div>
         </div>
 
-        <button onclick="toggleLanguage()" class="lang-btn">
-            🌐 <span id="ui-lang-label">English</span>
+        <button onclick="toggleLang()" class="btn-toggle">
+            🌐 <span id="lbl-lang-switch">English</span>
         </button>
     </header>
 
     <!-- Main Container -->
     <main class="main-container">
 
-        <!-- ================= SCREEN 1: LOBBY & WHEEL ================= -->
+        <!-- ================= SCREEN 1: LOBBY ================= -->
         <section id="screen-start" class="card">
-            <h2 id="ui-hero-title" style="font-size: 24px; font-weight: 900; margin-bottom: 6px;">حلبة تحدي مهندسي الأوامر 🎯</h2>
-            <p id="ui-hero-desc" style="font-size: 13px; color: var(--slate-500);">دوّر عجلة الحظ لاختيار التحدي البرمجي، واكتب أدق أمر هندسي خلال 3 دقائق!</p>
+            <h2 id="lbl-arena-title" style="font-size: 22px; font-weight: 900; margin-bottom: 4px;">حلبة معركة مهندسي الأوامر 🎯</h2>
+            <p id="lbl-arena-desc" style="font-size: 12px; color: var(--slate-500); margin-bottom: 12px;">اسحب تخصصك أو اختره يدوياً، وصغ أدق Prompt في 3 دقائق لتقييم الـ AI Agent!</p>
 
-            <!-- 1-2-3 Steps Grid (مثل الـ Bug Hunt) -->
+            <!-- Mode Selector Tabs -->
+            <div class="mode-selector">
+                <button id="btn-mode-wheel" onclick="setSelectionMode('wheel')" class="mode-btn active">🎲 عجلة الحظ (عشوائي)</button>
+                <button id="btn-mode-manual" onclick="setSelectionMode('manual')" class="mode-btn">🎯 اختيار التخصص يدوياً</button>
+            </div>
+
+            <!-- Steps -->
             <div class="steps-grid">
                 <div class="step-card step-blue">
-                    <div class="step-number">1</div>
-                    <div class="step-text" id="ui-step-1">أدخل اسمك المستعار ودوّر العجلة لاختيار التحدي.</div>
+                    <div class="step-num">1</div>
+                    <div class="step-txt" id="lbl-step-1">أدخل اسمك ودوّر العجلة أو اختر تخصصك يدوياً.</div>
                 </div>
                 <div class="step-card step-pink">
-                    <div class="step-number">2</div>
-                    <div class="step-text" id="ui-step-2">اكتب الـ Prompt في ساحة التحدي خلال 3 دقائق.</div>
+                    <div class="step-num">2</div>
+                    <div class="step-txt" id="lbl-step-2">اكتب الـ Prompt الهندسي خلال 3 دقائق قبل انتهاء الوقت.</div>
                 </div>
                 <div class="step-card step-yellow">
-                    <div class="step-number">3</div>
-                    <div class="step-text" id="ui-step-3">يقوم الـ AI Agent بفحص أمرك واحتساب نقاطك فوراً.</div>
+                    <div class="step-num">3</div>
+                    <div class="step-txt" id="lbl-step-3">الـ AI Agent يفحص أمرك ويعطيك التقييم الحقيقي من 100.</div>
                 </div>
             </div>
 
-            <!-- Name Input -->
+            <!-- Nickname Input -->
             <div class="input-group">
-                <label class="input-label" id="ui-name-label">اسمك المستعار للمنافسة:</label>
-                <input type="text" id="player-name" class="input-field" placeholder="مثال: غزة كودر">
+                <label class="input-label" id="lbl-name-input">اسمك أو لقبك المستعار:</label>
+                <input type="text" id="player-name" class="input-field" placeholder="مثال: غزة ديف 2026">
             </div>
 
-            <!-- Wheel Section -->
-            <div style="margin: 15px 0;">
-                <div class="wheel-wrapper">
-                    <div class="wheel-pointer"></div>
-                    <canvas id="wheelCanvas" width="260" height="260"></canvas>
+            <!-- Option A: Wheel Section -->
+            <div id="section-wheel" style="margin: 10px 0;">
+                <div class="wheel-box">
+                    <div class="wheel-needle"></div>
+                    <canvas id="wheelCanvas"></canvas>
                 </div>
                 <button id="btn-spin" onclick="spinWheel()" class="btn-action btn-spin">
-                    🎲 <span id="ui-spin-btn">تدوير العجلة الآن</span>
+                    🎲 <span id="lbl-spin-btn">تدوير العجلة الآن</span>
                 </button>
             </div>
 
-            <!-- Challenge Ready Banner -->
-            <div id="mission-ready-box" class="mission-box hidden-screen">
-                <span id="mission-badge" style="background: var(--g-blue); color: #fff; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 800;">UI & Frontend</span>
-                <h3 id="ready-mission-title" style="margin: 8px 0 4px 0; font-size: 16px; font-weight: 800;"></h3>
-                <p id="ready-mission-desc" style="font-size: 12px; color: var(--slate-700);"></p>
-                <button onclick="startBattle()" class="btn-action" style="margin-top: 15px; width: 100%;">
-                    🚀 <span id="ui-start-battle-btn">انطلاق التحدي (3 دقائق)</span>
+            <!-- Option B: Manual Selection Grid -->
+            <div id="section-manual" class="hidden-screen" style="margin: 15px 0;">
+                <p style="font-size: 12px; font-weight: 700; color: var(--slate-700); margin-bottom: 8px;" id="lbl-manual-prompt">اضغط على تخصصك لفتح التحدي مباشرة:</p>
+                <div class="manual-tracks-grid" id="manual-tracks-container">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Unlocked Mission Banner -->
+            <div id="mission-ready-box" class="mission-ready-banner hidden-screen">
+                <span id="mission-track-tag" style="background: var(--g-blue); color: #fff; padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 800;"></span>
+                <h3 id="ready-mission-title" style="margin: 8px 0 4px 0; font-size: 15px; font-weight: 800;"></h3>
+                <p id="ready-mission-desc" style="font-size: 12px; color: var(--slate-700); line-height: 1.5;"></p>
+                <button onclick="startBattle()" class="btn-action" style="margin-top: 14px; width: 100%;">
+                    🚀 <span id="lbl-start-btn">انطلاق التحدي (3 دقائق)</span>
                 </button>
             </div>
 
-            <!-- Top Leaderboard -->
-            <div style="margin-top: 30px; border-top: 2px solid #f1f5f9; padding-top: 20px; text-align: right;">
-                <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 10px;" id="ui-lb-title">🏆 لوحة شرف صائدي الأوامر</h3>
-                <table class="leaderboard-table">
+            <!-- Enhanced Leaderboard with Rounds & Filters -->
+            <div style="margin-top: 24px; border-top: 2px solid #f1f5f9; padding-top: 16px; text-align: start;">
+                <div class="lb-filter-bar">
+                    <div>
+                        <h3 style="font-size: 14px; font-weight: 800;" id="lbl-lb-heading">🏆 لوحة الصدارة</h3>
+                        <span id="lbl-current-round-tag" style="font-size: 10px; color: var(--g-blue); font-weight: bold;">الجولة الحالية: #1</span>
+                    </div>
+
+                    <!-- View Filter Tabs: Current Round vs All Time -->
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div class="lb-toggle-tabs">
+                            <button id="tab-round" onclick="setLeaderboardFilter('round')" class="lb-tab-btn active">🎯 الجولة الحالية</button>
+                            <button id="tab-all" onclick="setLeaderboardFilter('all')" class="lb-tab-btn">🌍 الترتيب العام الشامل</button>
+                        </div>
+                        <select id="lb-limit" onchange="changeLeaderboardLimit()" class="lb-limit-select">
+                            <option value="5">أفضل 5</option>
+                            <option value="10">أفضل 10</option>
+                            <option value="50">عرض الكل</option>
+                        </select>
+                    </div>
+                </div>
+
+                <table class="lb-table">
                     <thead>
                         <tr>
-                            <th>المركز</th>
+                            <th>#</th>
                             <th>المتسابق</th>
                             <th>المجال</th>
                             <th>النقاط</th>
                         </tr>
                     </thead>
                     <tbody id="leaderboard-rows">
-                        <!-- Loaded dynamically -->
+                        <tr><td colspan="4" style="text-align:center; padding: 12px; color: #94a3b8;">جاري جلب لوحة الشرف السحابية...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -463,232 +652,426 @@
 
         <!-- ================= SCREEN 2: BATTLE ARENA ================= -->
         <section id="screen-battle" class="hidden-screen">
-            <div class="top-arena-bar">
-                <div style="text-align: right;">
-                    <span style="font-size: 11px; color: var(--slate-500); display: block;" id="ui-cur-player-lbl">المتسابق:</span>
+            <div class="arena-top">
+                <div style="text-align: start;">
+                    <span style="font-size: 10px; color: var(--slate-500); display: block;" id="lbl-player-tag">المتسابق الحالي:</span>
                     <strong id="arena-player-name" style="font-size: 15px;"></strong>
                 </div>
-                <div class="timer-badge">
+                <div class="timer-box">
                     ⏱️ <span id="timer-display">03:00</span>
                 </div>
             </div>
 
-            <div class="card" style="text-align: right;">
-                <div class="mission-box" style="margin-bottom: 15px;">
-                    <span id="arena-mission-badge" style="background: var(--g-blue); color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 800;"></span>
-                    <h3 id="arena-mission-title" style="margin: 6px 0; font-size: 16px; font-weight: 800;"></h3>
-                    <p id="arena-mission-desc" style="font-size: 13px; color: var(--slate-700); line-height: 1.6;"></p>
+            <div class="card" style="text-align: start;">
+                <div class="mission-ready-banner" style="margin-bottom: 14px;">
+                    <span id="arena-track-badge" style="background: var(--g-blue); color: #fff; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 800;"></span>
+                    <h3 id="arena-mission-title" style="margin: 6px 0; font-size: 15px; font-weight: 800;"></h3>
+                    <p id="arena-mission-desc" style="font-size: 12px; color: var(--slate-700); line-height: 1.6;"></p>
                 </div>
 
                 <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-                    <label class="input-label" style="margin: 0;" id="ui-write-prompt-lbl">اكتب الـ Prompt الهندسي الخاص بك:</label>
+                    <label class="input-label" style="margin: 0;" id="lbl-write-label">اكتب الـ Prompt الهندسي الخاص بك:</label>
                     <span id="char-counter" style="font-size: 11px; color: var(--slate-500); font-family: monospace;">0 أحرف</span>
                 </div>
 
-                <textarea id="prompt-input" class="prompt-textarea" placeholder="Act as a senior engineer... اكتب تفاصيل أمرك البرمجي والقيود المطلوبة بدقة"></textarea>
+                <textarea id="prompt-input" class="prompt-textarea" placeholder="Act as an expert... صغ أمرك بدقة مع تحديد السياق، الشروط، وصيغة المخرج"></textarea>
 
-                <button onclick="evaluatePrompt()" class="btn-action" style="background: var(--g-green); max-width: 100%; margin-top: 15px;">
-                    ⚡ <span id="ui-evaluate-btn">تقييم الأمر بواسطة AI Agent</span>
+                <button onclick="evaluatePrompt()" class="btn-action" style="background: var(--g-green); max-width: 100%; margin-top: 14px;">
+                    ⚡ <span id="lbl-eval-btn">تحليل وتقييم الأمر بالذكاء الاصطناعي</span>
                 </button>
             </div>
         </section>
 
         <!-- ================= SCREEN 3: RESULTS ================= -->
         <section id="screen-result" class="card hidden-screen">
-            <span style="font-size: 45px; display: block; margin-bottom: 5px;">🎉</span>
-            <h2 id="result-badge-name" style="font-size: 22px; font-weight: 900;"></h2>
-            <p id="result-sub-info" style="font-size: 13px; color: var(--slate-500);"></p>
+            <span style="font-size: 40px; display: block; margin-bottom: 4px;">🎉</span>
+            <h2 id="result-badge-name" style="font-size: 20px; font-weight: 900;"></h2>
+            <p id="result-sub-info" style="font-size: 12px; color: var(--slate-500);"></p>
 
-            <!-- Circular Score -->
             <div class="score-circle">
-                <span id="final-score" class="score-num">0</span>
-                <span style="font-size: 11px; font-weight: 700; color: var(--slate-500);" id="ui-out-of-lbl">من 100</span>
+                <span id="final-score" class="score-val">0</span>
+                <span style="font-size: 11px; font-weight: 700; color: var(--slate-500);" id="lbl-score-denom">من 100</span>
             </div>
 
-            <!-- Rubric Details -->
             <div class="rubric-grid">
-                <div class="rubric-item">
-                    <span style="font-size: 11px; color: var(--slate-500); display: block;" id="ui-rub-role">الدور (Role)</span>
-                    <strong id="rub-role-score" style="font-size: 16px;">0/25</strong>
+                <div class="rubric-card">
+                    <span style="font-size: 10px; color: var(--slate-500); display: block;" id="lbl-rub-role">الدور والسياق</span>
+                    <strong id="rub-role-score" style="font-size: 15px;">0/25</strong>
                 </div>
-                <div class="rubric-item">
-                    <span style="font-size: 11px; color: var(--slate-500); display: block;" id="ui-rub-specs">المواصفات</span>
-                    <strong id="rub-specs-score" style="font-size: 16px;">0/25</strong>
+                <div class="rubric-card">
+                    <span style="font-size: 10px; color: var(--slate-500); display: block;" id="lbl-rub-specs">المواصفات</span>
+                    <strong id="rub-specs-score" style="font-size: 15px;">0/25</strong>
                 </div>
-                <div class="rubric-item">
-                    <span style="font-size: 11px; color: var(--slate-500); display: block;" id="ui-rub-cons">القيود والأمان</span>
-                    <strong id="rub-cons-score" style="font-size: 16px;">0/25</strong>
+                <div class="rubric-card">
+                    <span style="font-size: 10px; color: var(--slate-500); display: block;" id="lbl-rub-cons">القيود والأمان</span>
+                    <strong id="rub-cons-score" style="font-size: 15px;">0/25</strong>
                 </div>
-                <div class="rubric-item">
-                    <span style="font-size: 11px; color: var(--slate-500); display: block;" id="ui-rub-form">صيغة المخرج</span>
-                    <strong id="rub-form-score" style="font-size: 16px;">0/25</strong>
+                <div class="rubric-card">
+                    <span style="font-size: 10px; color: var(--slate-500); display: block;" id="lbl-rub-form">صيغة المخرج</span>
+                    <strong id="rub-form-score" style="font-size: 15px;">0/25</strong>
                 </div>
             </div>
 
-            <!-- AI Critique Details -->
-            <div id="ai-critique-list" class="feedback-box">
-            </div>
+            <div id="ai-critique-list" class="feedback-box"></div>
 
             <button onclick="resetGame()" class="btn-action">
-                🔄 <span id="ui-play-again-btn">خوض تحدٍ جديد</span>
+                🔄 <span id="lbl-again-btn">خوض تحدٍ جديد</span>
             </button>
         </section>
 
     </main>
 
-    <!-- Footer -->
+    <!-- Footer with Admin Lock -->
     <footer class="footer">
-        Google Developer Groups on Campus — Al-Aqsa University 💙 | DevFest Gaza 2026
+        <span>Google Developer Groups on Campus — Al-Aqsa University 💙 | DevFest Gaza 2026</span>
+        <button onclick="openAdminModal()" class="admin-lock-btn" title="لوحة تحكم المنظمين">🔒</button>
     </footer>
+
+    <!-- ================= ADMIN MODAL ================= -->
+    <div id="admin-modal" class="modal-overlay hidden-screen">
+        <div class="modal-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h3 style="font-size: 16px; font-weight: 900; color: var(--slate-900);">🔐 لوحة تحكم المنظمين (إدارة الجولات)</h3>
+                <button onclick="closeAdminModal()" style="background: none; border: none; font-size: 18px; cursor: pointer;">✕</button>
+            </div>
+
+            <!-- PIN Login State -->
+            <div id="admin-login-box">
+                <p style="font-size: 12px; color: var(--slate-500); margin-bottom: 8px;">أدخل الرمز السري للوصول لإدارة الجولات:</p>
+                <input type="password" id="admin-pin-input" class="input-field" placeholder="رمز الدخول (PIN)" style="margin-bottom: 10px;">
+                <button onclick="verifyAdminPin()" class="btn-action" style="padding: 10px 20px; font-size: 13px;">تأكيد الدخول</button>
+            </div>
+
+            <!-- Admin Controls Box -->
+            <div id="admin-controls-box" class="hidden-screen">
+                <!-- Soft Reset / New Round Box -->
+                <div style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 14px; border-radius: 14px; margin-bottom: 14px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <strong style="color: #1e40af; font-size: 13px;">🎯 إدارة الجولات الحالية</strong>
+                        <span id="admin-round-indicator" style="background: var(--g-blue); color: #fff; padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 800;">الجولة: 1</span>
+                    </div>
+                    <p style="font-size: 11px; color: #1e3a8a; margin-bottom: 10px; line-height: 1.5;">
+                        لبدء جولة جديدة للدفعة القادمة وتصفير الشاشة الحالية <strong>دون حذف أي بيانات سابقة من السحابة</strong>:
+                    </p>
+                    <div style="display: flex; gap: 8px;">
+                        <button onclick="adminStartNextRound()" class="btn-action" style="background: var(--g-blue); padding: 8px 14px; font-size: 12px;">
+                            ➕ بدء الجولة القادمة (تصفير الشاشة)
+                        </button>
+                        <button onclick="adminSetRoundPrompt()" class="btn-action" style="background: #0f172a; padding: 8px 14px; font-size: 12px;">
+                            🔢 تحديد رقم جولة يدوياً
+                        </button>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <h4 style="font-size: 13px; font-weight: 800;">📋 الأرشيف السحابي الكامل:</h4>
+                    <span id="admin-total-records-count" style="font-size: 11px; color: var(--slate-500); font-weight: bold;">إجمالي المسجلين: 0</span>
+                </div>
+                <div id="admin-records-list" style="max-height: 220px; overflow-y: auto; font-size: 11px;">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Logic Script -->
     <script>
-        // ================= MULTI-LANGUAGE SYSTEM =================
+        // ================= 1. SUPABASE CLOUD CONNECTION =================
+        const SUPABASE_URL = "https://pfkcgprpqnvgsqignsrj.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_8Xe5V8CCDOPOAZyG3C74CA_96zeuBmN";
+        let supabaseClient = null;
+
+        try {
+            if (window.supabase) {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+            }
+        } catch (e) {
+            console.warn("تعذر الاتصال بـ Supabase، سيتم استخدام التخزين المحلي:", e);
+        }
+
+        // ================= 2. ACTIVE ROUND STATE =================
+        // رقم الجولة الحالية مخزن محلياً (يبدأ من 1 ويتغير من لوحة الأدمن)
+        let activeRound = parseInt(localStorage.getItem("devfest_active_round") || "1");
+        let activeFilterMode = "round"; // "round" or "all"
+        let activeLimit = 5;
+
+        // ================= 3. SOUND EFFECTS (WEB AUDIO API) =================
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playTickSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.05);
+        }
+
+        function playClickSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.08);
+        }
+
+        function playWinSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const now = audioCtx.currentTime;
+            [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + i * 0.1);
+                gain.gain.setValueAtTime(0.15, now + i * 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.3);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + i * 0.1);
+                osc.stop(now + i * 0.1 + 0.3);
+            });
+        }
+
+        // ================= 4. BILINGUAL DICTIONARY =================
         let currentLang = "ar";
         const i18n = {
             ar: {
-                appName: "معركة الأوامر",
-                heroTitle: "حلبة تحدي مهندسي الأوامر 🎯",
-                heroDesc: "دوّر عجلة الحظ لاختيار التحدي البرمجي، واكتب أدق أمر هندسي خلال 3 دقائق!",
-                step1: "أدخل اسمك المستعار ودوّر العجلة لاختيار التحدي.",
-                step2: "اكتب الـ Prompt في ساحة التحدي خلال 3 دقائق.",
-                step3: "يقوم الـ AI Agent بفحص أمرك واحتساب نقاطك فوراً.",
-                nameLabel: "اسمك المستعار للمنافسة:",
+                arenaTitle: "حلبة معركة مهندسي الأوامر 🎯",
+                arenaDesc: "اسحب تخصصك أو اختره يدوياً، وصغ أدق Prompt في 3 دقائق لتقييم الـ AI Agent!",
+                step1: "أدخل اسمك ودوّر العجلة أو اختر تخصصك يدوياً.",
+                step2: "اكتب الـ Prompt الهندسي خلال 3 دقائق قبل انتهاء الوقت.",
+                step3: "الـ AI Agent يفحص أمرك ويعطيك التقييم الحقيقي من 100.",
+                nameInput: "اسمك أو لقبك المستعار:",
                 spinBtn: "تدوير العجلة الآن",
-                startBattleBtn: "انطلاق التحدي (3 دقائق)",
-                lbTitle: "🏆 لوحة شرف صائدي الأوامر",
-                curPlayerLbl: "المتسابق:",
-                writePromptLbl: "اكتب الـ Prompt الهندسي الخاص بك:",
-                evaluateBtn: "تقييم الأمر بواسطة AI Agent",
-                outOfLbl: "من 100",
-                rubRole: "الدور (Role)",
+                startBtn: "انطلاق التحدي (3 دقائق)",
+                lbHeading: "🏆 لوحة الصدارة",
+                playerTag: "المتسابق الحالي:",
+                writeLabel: "اكتب الـ Prompt الهندسي الخاص بك:",
+                evalBtn: "تحليل وتقييم الأمر بالذكاء الاصطناعي",
+                scoreDenom: "من 100",
+                rubRole: "الدور والسياق",
                 rubSpecs: "المواصفات",
                 rubCons: "القيود والأمان",
                 rubForm: "صيغة المخرج",
-                playAgainBtn: "خوض تحدٍ جديد",
-                langLabel: "English",
+                againBtn: "خوض تحدٍ جديد",
+                langSwitch: "English",
                 badgeMaster: "أسطورة هندسة الأوامر (Prompt Master) 🌟",
                 badgeSenior: "مهندس أوامر محترف (Senior Prompter) 🚀",
-                badgeJunior: "مطور واعد (Junior Prompter) 🌱",
-                noScores: "لا يوجد نتائج بعد.. كن أول المنافسين!"
+                badgeJunior: "مطور مبتدئ (Junior Prompter) 🌱",
+                badgeFail: "أمر غير مكتمل أو عشوائي (Needs Effort) ⚠️",
+                noScores: "لا يوجد نتائج بعد.. كن أول المنافسين!",
+                modeWheel: "🎲 عجلة الحظ (عشوائي)",
+                modeManual: "🎯 اختيار التخصص يدوياً",
+                manualPrompt: "اضغط على تخصصك لفتح التحدي مباشرة:",
+                tabRound: "🎯 الجولة الحالية",
+                tabAll: "🌍 الترتيب العام الشامل"
             },
             en: {
-                appName: "Prompt Battle",
-                heroTitle: "Prompt Engineering Arena 🎯",
-                heroDesc: "Spin the wheel to get your challenge, and engineer the best prompt in 3 minutes!",
-                step1: "Enter your nickname and spin the wheel for a mission.",
-                step2: "Write your engineered prompt in the arena within 3 minutes.",
-                step3: "The AI Agent audits your prompt and scores your performance.",
-                nameLabel: "Your Nickname:",
+                arenaTitle: "Prompt Engineering Arena 🎯",
+                arenaDesc: "Spin the wheel or pick your track manually, and engineer the best prompt in 3 mins!",
+                step1: "Enter your nickname, then spin wheel or pick manually.",
+                step2: "Engineer your detailed prompt in 3 minutes before time ends.",
+                step3: "AI Agent audits your prompt rigorously out of 100.",
+                nameInput: "Your Nickname:",
                 spinBtn: "Spin Wheel Now",
-                startBattleBtn: "Start Battle (3 Mins)",
-                lbTitle: "🏆 Prompt Hunters Leaderboard",
-                curPlayerLbl: "Player:",
-                writePromptLbl: "Type your engineered prompt here:",
-                evaluateBtn: "Evaluate Prompt with AI Agent",
-                outOfLbl: "out of 100",
+                startBtn: "Start Battle (3 Mins)",
+                lbHeading: "🏆 Leaderboard",
+                playerTag: "Current Player:",
+                writeLabel: "Type your engineered prompt here:",
+                evalBtn: "Analyze & Score with AI Agent",
+                scoreDenom: "out of 100",
                 rubRole: "Role & Persona",
                 rubSpecs: "Specifications",
                 rubCons: "Constraints & Safe",
                 rubForm: "Output Format",
-                playAgainBtn: "Try Another Challenge",
-                langLabel: "العربية",
+                againBtn: "Try Another Challenge",
+                langSwitch: "العربية",
                 badgeMaster: "Prompt Master Legend 🌟",
                 badgeSenior: "Senior Prompt Engineer 🚀",
                 badgeJunior: "Junior Prompter 🌱",
-                noScores: "No contenders yet. Be the first to top the leaderboard!"
+                badgeFail: "Incomplete / Invalid Prompt ⚠️",
+                noScores: "No contenders yet. Be the first to top the board!",
+                modeWheel: "🎲 Spin Wheel (Random)",
+                modeManual: "🎯 Pick Track Manually",
+                manualPrompt: "Click your preferred domain to unlock mission directly:",
+                tabRound: "🎯 Current Round",
+                tabAll: "🌍 All-Time Standings"
             }
         };
 
-        // ================= WHEEL & MISSIONS =================
+        // ================= 5. SECTORS & EXPANDED CHALLENGE BANK =================
         const sectors = [
-            { label: "Frontend / UI", color: "#4285F4", key: "ui" },
-            { label: "Security & Safe", color: "#EA4335", key: "security" },
-            { label: "Backend / Logic", color: "#FBBC04", key: "logic" },
-            { label: "Gaza Utility", color: "#34A853", key: "gaza" }
+            { label: "AI & Agents", color: "#4285F4", icon: "🤖", key: "ai" },
+            { label: "Security", color: "#EA4335", icon: "🛡️", key: "security" },
+            { label: "Architecture", color: "#FBBC04", icon: "🏛️", key: "arch" },
+            { label: "Pharmacy & Health", color: "#34A853", icon: "💊", key: "health" },
+            { label: "Business & Freelance", color: "#8B5CF6", icon: "💼", key: "biz" },
+            { label: "Education & Teaching", color: "#0D9488", icon: "🎓", key: "edu" }
         ];
 
         const challenges = {
-            ui: {
-                ar: { title: "واجهة تطبيق لإدارة مهام الطلبة (Study & Task Hub)", desc: "اكتب برومبت يطلب بناء تطبيق مهام متجاوب للطلاب مع وضع ليلي، إمكانية حذف وإضافة المهام، وتخزينها في المتصفح، بملف HTML/Tailwind واحد." },
-                en: { title: "Student Task & Study Hub Web UI", desc: "Write a prompt asking AI to build a responsive single-page study hub with dark mode, task add/delete features, and browser localStorage in one HTML file." }
+            ai: {
+                ar: { title: "بناء وكيل ذكي مستقل (Autonomous Research Agent)", desc: "اكتب برومبت يطلب بناء Agent بالبايثون يقوم بالبحث عن أحدث أوراق الذكاء الاصطناعي، تلخيصها، وتخزينها في قاعدة بيانات، مع معالجة فشل الروابط." },
+                en: { title: "Autonomous Research Agent Pipeline", desc: "Engineer a prompt asking AI to build an autonomous Python agent that fetches AI research papers, summarizes them, and saves to DB, with network retry handling." }
             },
             security: {
                 ar: { title: "فحص وتأمين كود تسجيل الدخول من ثغرات الحقن (SQLi)", desc: "اكتب برومبت يعطي كود دالة تسجيل دخول ويطلب من الذكاء الاصطناعي تدقيق الأمان، استخدام Prepared Statements، ومنع تسريب بيانات الجلسة." },
                 en: { title: "Login Function Security Audit & SQLi Prevention", desc: "Write a prompt providing a vulnerable login snippet, directing the AI to audit security, implement Prepared Statements, and sanitize inputs." }
             },
-            logic: {
-                ar: { title: "خوارزمية إدارة وجدولة شحن بطاريات الطاقة البديلة", desc: "اكتب برومبت يطلب برمجة دالة تحسب الساعات المثالية لشحن البطاريات بناءً على جدول الكهرباء مع معالجة استثناءات الأرقام السالبة والقيم الفارغة." },
-                en: { title: "Battery Charging Scheduling Algorithm", desc: "Write a prompt asking AI to build a smart scheduling function for solar batteries based on grid hours, handling negative values and edge cases." }
+            arch: {
+                ar: { title: "تصميم واجهة مبنى مستدام متوافق مع مناخ غزة", desc: "اكتب برومبت دقيق لمولد صور ومعمارية يطلب تصميم منزل سكني موفر للطاقة الشمسية، مع عزل حراري ومواد بناء محلية وواجهات خضراء." },
+                en: { title: "Sustainable Climate-Resilient Home Design", desc: "Write a detailed prompt to generate an architectural concept for an energy-efficient solar home, utilizing local materials and passive cooling." }
             },
-            gaza: {
-                ar: { title: "صفحة هبوط تفاعلية لمتجر منتجات شبابية في غزة", desc: "اكتب برومبت يطلب صفحة هبوط لمتجر إلكتروني محلي تدعم الطلب الفوري عبر واتساب، عرض الأسعار بالعملات المحلية، وتصميم متوافق مع شاشات الموبايل." },
-                en: { title: "Landing Page for Local Gaza Startup Store", desc: "Write a prompt to generate an ecommerce landing page with WhatsApp direct ordering, responsive mobile layout, and local currency support." }
+            health: {
+                ar: { title: "تطبيق تدقيق التفاعلات الدوائية للمرضى (Drug Interaction)", desc: "اكتب برومبت يطلب بناء أداة تفحص التعارض بين الأدوية المزمنة للمريض، مع تنبيهات لجرعات كبار السن وإظهار المراجع الطبية الموثوقة." },
+                en: { title: "Clinical Drug-to-Drug Interaction Checker", desc: "Write a prompt to develop a clinical safety tool checking drug interactions for chronic patients, highlighting dosage warnings with medical references." }
+            },
+            biz: {
+                ar: { title: "عرض مقترح فريلانس احترافي لمنصة Upwork (Winning Proposal)", desc: "اكتب برومبت يطلب صياغة مقترح مخصص لمشروع بناء موقع تجاري، مع تسليط الضوء على الحل التقني وسرعة التسليم وإقناع العميل بتحديد مقابلة." },
+                en: { title: "High-Converting Upwork Freelance Proposal", desc: "Engineer a prompt to craft a tailored freelance proposal for an e-commerce gig, addressing client pain points, delivery timeline, and a clear call to action." }
+            },
+            edu: {
+                ar: { title: "خطة درس تفاعلية تعتمد على التلعيب (Gamified Lesson)", desc: "اكتب برومبت يطلب تصميم درس تفاعلي لمادة العلوم أو الرياضيات لطلاب المدارس، يدمج التحديات الحركية والألغاز الرقمية في 45 دقيقة." },
+                en: { title: "Gamified 45-Minute STEM Lesson Plan", desc: "Engineer a prompt to create an engaging science/math lesson incorporating interactive challenges and quick formative quizzes for students." }
             }
         };
 
-        // ================= WHEEL DRAWING =================
+        let selectedKey = "ai";
+
+        // ================= 6. SELECTION MODE (WHEEL vs MANUAL) =================
+        function setSelectionMode(mode) {
+            playClickSound();
+            document.getElementById("btn-mode-wheel").classList.toggle("active", mode === "wheel");
+            document.getElementById("btn-mode-manual").classList.toggle("active", mode === "manual");
+            
+            document.getElementById("section-wheel").classList.toggle("hidden-screen", mode !== "wheel");
+            document.getElementById("section-manual").classList.toggle("hidden-screen", mode !== "manual");
+            document.getElementById("mission-ready-box").classList.add("hidden-screen");
+        }
+
+        function renderManualTracks() {
+            const container = document.getElementById("manual-tracks-container");
+            container.innerHTML = sectors.map(sec => `
+                <div onclick="pickTrackManually('${sec.key}')" class="track-select-card" id="manual-btn-${sec.key}">
+                    <span style="font-size: 20px; display: block; margin-bottom: 2px;">${sec.icon}</span>
+                    <strong style="font-size: 11px; color: var(--slate-800); display: block;">${sec.label}</strong>
+                </div>
+            `).join("");
+        }
+
+        function pickTrackManually(key) {
+            const name = document.getElementById("player-name").value.trim();
+            if (!name) {
+                alert(currentLang === "ar" ? "يرجى إدخال اسمك أولاً!" : "Please enter your nickname first!");
+                return;
+            }
+            playClickSound();
+            selectedKey = key;
+
+            document.querySelectorAll(".track-select-card").forEach(el => el.classList.remove("selected"));
+            const target = document.getElementById(`manual-btn-${key}`);
+            if (target) target.classList.add("selected");
+
+            const mission = challenges[selectedKey][currentLang];
+            document.getElementById("mission-track-tag").innerText = sectors.find(s => s.key === selectedKey).label;
+            document.getElementById("ready-mission-title").innerText = mission.title;
+            document.getElementById("ready-mission-desc").innerText = mission.desc;
+            document.getElementById("mission-ready-box").classList.remove("hidden-screen");
+        }
+
+        // ================= 7. ULTRA-SHARP RETINA WHEEL =================
         const canvas = document.getElementById("wheelCanvas");
         const ctx = canvas.getContext("2d");
         let currentAngle = 0;
         let isSpinning = false;
-        let selectedKey = "ui";
+
+        function setupRetinaCanvas() {
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = 280 * dpr;
+            canvas.height = 280 * dpr;
+            ctx.scale(dpr, dpr);
+            drawWheel();
+        }
 
         function drawWheel() {
-            const arc = (2 * Math.PI) / sectors.length;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const numSectors = sectors.length;
+            const arc = (2 * Math.PI) / numSectors;
+            ctx.clearRect(0, 0, 280, 280);
 
-            for (let i = 0; i < sectors.length; i++) {
-                let angle = currentAngle + i * arc;
+            for (let i = 0; i < numSectors; i++) {
+                const angle = currentAngle + i * arc;
                 ctx.beginPath();
                 ctx.fillStyle = sectors[i].color;
-                ctx.moveTo(130, 130);
-                ctx.arc(130, 130, 125, angle, angle + arc);
-                ctx.lineTo(130, 130);
+                ctx.moveTo(140, 140);
+                ctx.arc(140, 140, 135, angle, angle + arc);
+                ctx.lineTo(140, 140);
                 ctx.fill();
-                ctx.stroke();
 
                 ctx.save();
-                ctx.translate(130, 130);
+                ctx.translate(140, 140);
                 ctx.rotate(angle + arc / 2);
                 ctx.textAlign = "right";
                 ctx.fillStyle = "#ffffff";
-                ctx.font = "bold 13px 'Cairo', sans-serif";
-                ctx.fillText(sectors[i].label, 110, 5);
+                ctx.font = "bold 11px 'Cairo', sans-serif";
+                ctx.shadowColor = "rgba(0,0,0,0.4)";
+                ctx.shadowBlur = 4;
+                ctx.fillText(sectors[i].label, 125, 4);
                 ctx.restore();
             }
 
-            // Pin
+            // Center Pin
             ctx.beginPath();
             ctx.fillStyle = "#ffffff";
-            ctx.arc(130, 130, 24, 0, 2 * Math.PI);
+            ctx.arc(140, 140, 24, 0, 2 * Math.PI);
             ctx.fill();
             ctx.fillStyle = "#0f172a";
-            ctx.font = "bold 11px sans-serif";
+            ctx.font = "900 11px sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
-            ctx.fillText("GDG", 130, 130);
+            ctx.shadowBlur = 0;
+            ctx.fillText("GDG", 140, 140);
         }
 
-        drawWheel();
+        setupRetinaCanvas();
 
         function spinWheel() {
             if (isSpinning) return;
             const name = document.getElementById("player-name").value.trim();
             if (!name) {
-                alert(currentLang === "ar" ? "يرجى كتابة اسمك المستعار أولاً!" : "Please enter your nickname first!");
+                alert(currentLang === "ar" ? "يرجى إدخال اسمك أولاً!" : "Please enter your nickname first!");
                 return;
             }
 
+            playClickSound();
             isSpinning = true;
             document.getElementById("btn-spin").disabled = true;
             document.getElementById("mission-ready-box").classList.add("hidden-screen");
 
-            let velocity = Math.random() * 0.25 + 0.35;
+            let velocity = Math.random() * 0.25 + 0.38;
+            let lastTickAngle = 0;
+
             function animate() {
                 velocity *= 0.985;
                 currentAngle += velocity;
                 drawWheel();
+
+                const arc = (2 * Math.PI) / sectors.length;
+                if (Math.abs(currentAngle - lastTickAngle) > arc) {
+                    playTickSound();
+                    lastTickAngle = currentAngle;
+                }
+
                 if (velocity > 0.002) {
                     requestAnimationFrame(animate);
                 } else {
@@ -705,26 +1088,28 @@
             let normalized = ((3 * Math.PI / 2) - currentAngle) % (2 * Math.PI);
             if (normalized < 0) normalized += 2 * Math.PI;
 
-            let idx = Math.floor(normalized / arc);
+            const idx = Math.floor(normalized / arc);
             selectedKey = sectors[idx].key;
 
             const mission = challenges[selectedKey][currentLang];
-            document.getElementById("mission-badge").innerText = sectors[idx].label;
+            document.getElementById("mission-track-tag").innerText = sectors[idx].label;
             document.getElementById("ready-mission-title").innerText = mission.title;
             document.getElementById("ready-mission-desc").innerText = mission.desc;
             document.getElementById("mission-ready-box").classList.remove("hidden-screen");
+            playClickSound();
         }
 
-        // ================= TIMER & ARENA =================
+        // ================= 8. ARENA & TIMER =================
         let timer = null;
         let timeLeft = 180;
 
         function startBattle() {
+            playClickSound();
             const name = document.getElementById("player-name").value.trim();
             document.getElementById("arena-player-name").innerText = name;
 
             const mission = challenges[selectedKey][currentLang];
-            document.getElementById("arena-mission-badge").innerText = sectors.find(s => s.key === selectedKey).label;
+            document.getElementById("arena-track-badge").innerText = sectors.find(s => s.key === selectedKey).label;
             document.getElementById("arena-mission-title").innerText = mission.title;
             document.getElementById("arena-mission-desc").innerText = mission.desc;
             document.getElementById("prompt-input").value = "";
@@ -756,10 +1141,13 @@
             document.getElementById("char-counter").innerText = `${this.value.length} ` + (currentLang === "ar" ? "أحرف" : "chars");
         });
 
-        // ================= EVALUATION ENGINE =================
+        // ================= 9. SCORING ENGINE =================
         function evaluatePrompt() {
             clearInterval(timer);
-            const prompt = document.getElementById("prompt-input").value.trim().toLowerCase();
+            playClickSound();
+            const rawPrompt = document.getElementById("prompt-input").value.trim();
+            const prompt = rawPrompt.toLowerCase();
+            const words = rawPrompt.split(/\s+/).filter(w => w.length > 0);
 
             let roleScore = 0;
             let specsScore = 0;
@@ -767,44 +1155,50 @@
             let formScore = 0;
             let feedback = [];
 
-            // 1. Role (25)
-            const roleWords = ["act as", "role", "expert", "senior", "engineer", "developer", "بصفتك", "خبير", "مهندس", "مطور"];
-            if (roleWords.some(w => prompt.includes(w))) {
-                roleScore = 25;
-                feedback.push(currentLang === "ar" ? "✅ حددت هوية وخبرة الـ AI (Role) بشكل احترافي." : "✅ Excellent role & persona specified.");
-            } else {
-                roleScore = 10;
-                feedback.push(currentLang === "ar" ? "⚠️ لم تحدد دوراً واضحاً (مثل: Act as a Senior Frontend Developer)." : "⚠️ Missing clear role (e.g. Act as a Senior Engineer).");
-            }
+            const isGibberish = words.length < 5 || /(.)\1{4,}/.test(rawPrompt);
 
-            // 2. Specs (25)
-            if (prompt.length > 250) specsScore = 25;
-            else if (prompt.length > 120) specsScore = 18;
-            else specsScore = 8;
-
-            // 3. Constraints & Safe (25)
-            const consWords = ["prevent", "secure", "validation", "responsive", "sanitize", "أمان", "تحقق", "ثغرة", "متجاوب", "حماية"];
-            if (consWords.some(w => prompt.includes(w))) {
-                consScore = 25;
-                feedback.push(currentLang === "ar" ? "✅ شروط الأمان والاستجابة للشاشات (Constraints) قوية جداً." : "✅ Great responsive and security constraints.");
+            if (isGibberish) {
+                feedback.push(currentLang === "ar" ? "❌ النص المدخل عشوائي أو قصير جداً (أقل من 5 كلمات مفيدة)! النتيجة 0." : "❌ Input is gibberish or too short (< 5 words). Score is 0.");
             } else {
-                consScore = 12;
-                feedback.push(currentLang === "ar" ? "⚠️ أمرك يفتقر لشروط الأمان والتحقق من الأخطاء (Edge Cases)." : "⚠️ Lacks validation, security or edge-case constraints.");
-            }
+                // 1. Role (25)
+                const roleWords = ["act as", "role", "expert", "senior", "engineer", "specialist", "architect", "بصفتك", "خبير", "مهندس", "مختص", "دورك"];
+                if (roleWords.some(w => prompt.includes(w))) {
+                    roleScore = 25;
+                    feedback.push(currentLang === "ar" ? "✅ حددت هوية واختصاص الـ AI (Role) باحترافية." : "✅ Excellent role & persona definition.");
+                } else {
+                    feedback.push(currentLang === "ar" ? "⚠️ لم تحدد دوراً صريحاً (مثل: بصفتك مهندس برمجيات خبير)." : "⚠️ Missing clear persona (e.g. Act as a senior engineer).");
+                }
 
-            // 4. Format (25)
-            const formWords = ["single file", "html", "clean", "tailwind", "structure", "ملف واحد", "كود فقط", "صيغة"];
-            if (formWords.some(w => prompt.includes(w))) {
-                formScore = 25;
-                feedback.push(currentLang === "ar" ? "✅ حددت صيغة وشكل المخرج بدقة (Single file / Clean HTML)." : "✅ Accurate output format specified.");
-            } else {
-                formScore = 10;
-                feedback.push(currentLang === "ar" ? "⚠️ يُفضل تحديد شكل المخرج (مثل: In a single HTML file)." : "⚠️ Output format was not explicitly specified.");
+                // 2. Specs (25)
+                if (words.length >= 35) specsScore = 25;
+                else if (words.length >= 20) specsScore = 15;
+                else if (words.length >= 8) specsScore = 8;
+                else feedback.push(currentLang === "ar" ? "⚠️ تفاصيل المتطلبات قليلة جداً." : "⚠️ Insufficient requirement details.");
+
+                if (specsScore > 0) feedback.push(currentLang === "ar" ? `✅ عمق المواصفات والتفاصيل جيد (${specsScore}/25).` : `✅ Good requirement depth (${specsScore}/25).`);
+
+                // 3. Constraints (25)
+                const consWords = ["prevent", "secure", "validation", "avoid", "responsive", "edge case", "handling", "limit", "شرط", "أمان", "تحقق", "منع", "استثناء", "حماية", "قيود"];
+                if (consWords.some(w => prompt.includes(w))) {
+                    consScore = 25;
+                    feedback.push(currentLang === "ar" ? "✅ وضعت قيوداً برمجية وشروط أمان واضحة (Constraints)." : "✅ Strong security and boundary constraints included.");
+                } else {
+                    feedback.push(currentLang === "ar" ? "⚠️ يفتقر أمرك لشروط الأمان والتحقق من الأخطاء والقيود." : "⚠️ Lacks validation, safety, or error-handling constraints.");
+                }
+
+                // 4. Format (25)
+                const formWords = ["format", "json", "markdown", "single file", "table", "step by step", "صيغة", "ملف واحد", "جدول", "خطوات", "كود فقط"];
+                if (formWords.some(w => prompt.includes(w))) {
+                    formScore = 25;
+                    feedback.push(currentLang === "ar" ? "✅ حددت صيغة وشكل المخرج بدقة (Output Format)." : "✅ Precise output format specified.");
+                } else {
+                    feedback.push(currentLang === "ar" ? "⚠️ لم تحدد صيغة المخرج المطلوب (مثل: بصيغة JSON أو كود فقط)." : "⚠️ Missing clear output format boundary.");
+                }
             }
 
             const totalScore = roleScore + specsScore + consScore + formScore;
 
-            // Show Result Screen
+            // Render Results Screen
             document.getElementById("screen-battle").classList.add("hidden-screen");
             document.getElementById("screen-result").classList.remove("hidden-screen");
 
@@ -816,41 +1210,114 @@
             document.getElementById("ai-critique-list").innerHTML = feedback.map(f => `<p>${f}</p>`).join("");
 
             const t = i18n[currentLang];
-            let badge = t.badgeJunior;
+            let badge = t.badgeFail;
             if (totalScore >= 80) badge = t.badgeMaster;
-            else if (totalScore >= 60) badge = t.badgeSenior;
+            else if (totalScore >= 50) badge = t.badgeSenior;
+            else if (totalScore > 0) badge = t.badgeJunior;
             document.getElementById("result-badge-name").innerText = badge;
 
             const name = document.getElementById("player-name").value.trim();
             const sectorLabel = sectors.find(s => s.key === selectedKey).label;
-            document.getElementById("result-sub-info").innerText = `${name} | ${sectorLabel}`;
+            document.getElementById("result-sub-info").innerText = `${name} | ${sectorLabel} (Round #${activeRound})`;
 
-            saveScore(name, totalScore, sectorLabel);
+            if (totalScore > 0) {
+                saveScoreToCloud(name, totalScore, sectorLabel, activeRound);
+            }
 
-            if (totalScore >= 70 && typeof confetti === "function") {
-                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+            if (totalScore >= 60) {
+                playWinSound();
+                if (typeof confetti === "function") confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
             }
         }
 
-        // ================= LEADERBOARD =================
-        function saveScore(name, score, track) {
-            let board = JSON.parse(localStorage.getItem("gdg_prompt_battle_v2") || "[]");
-            board.push({ name, score, track });
-            board.sort((a,b) => b.score - a.score);
-            board = board.slice(0, 5);
-            localStorage.setItem("gdg_prompt_battle_v2", JSON.stringify(board));
-            renderLeaderboard();
+        // ================= 10. SUPABASE CLOUD SAVE WITH ROUNDS =================
+        async function saveScoreToCloud(name, score, track, roundNum) {
+            if (supabaseClient) {
+                try {
+                    // نرسل النتيجة مع رقم الجولة
+                    const { error } = await supabaseClient
+                        .from('leaderboard')
+                        .insert([{ name: name, score: score, track: track, round: roundNum }]);
+                    if (error) throw error;
+                    renderLeaderboardFromCloud();
+                    return;
+                } catch (e) {
+                    console.warn("فشل الحفظ في السحابة، جاري الحفظ محلياً:", e);
+                }
+            }
+            saveScoreLocally(name, score, track, roundNum);
         }
 
-        function renderLeaderboard() {
+        function saveScoreLocally(name, score, track, roundNum) {
+            let board = JSON.parse(localStorage.getItem("devfest_prompt_battle_v4") || "[]");
+            board.push({ id: Date.now(), name, score, track, round: roundNum });
+            board.sort((a,b) => b.score - a.score);
+            localStorage.setItem("devfest_prompt_battle_v4", JSON.stringify(board));
+            renderLeaderboardFromCloud();
+        }
+
+        // ================= 11. DYNAMIC LEADERBOARD RENDERING & FILTERING =================
+        function setLeaderboardFilter(mode) {
+            playClickSound();
+            activeFilterMode = mode;
+            document.getElementById("tab-round").classList.toggle("active", mode === "round");
+            document.getElementById("tab-all").classList.toggle("active", mode === "all");
+            renderLeaderboardFromCloud();
+        }
+
+        function changeLeaderboardLimit() {
+            playClickSound();
+            activeLimit = parseInt(document.getElementById("lb-limit").value);
+            renderLeaderboardFromCloud();
+        }
+
+        async function renderLeaderboardFromCloud() {
+            // تحديث نص الجولة الحالية
+            document.getElementById("lbl-current-round-tag").innerText = (currentLang === "ar") 
+                ? `الجولة الحالية: #${activeRound}` 
+                : `Current Round: #${activeRound}`;
+
+            let dataToDisplay = [];
+
+            if (supabaseClient) {
+                try {
+                    let query = supabaseClient.from('leaderboard').select('*').order('score', { ascending: false });
+                    
+                    // إذا كان الفلتر للجولة الحالية فقط
+                    if (activeFilterMode === "round") {
+                        query = query.eq('round', activeRound);
+                    }
+                    
+                    query = query.limit(activeLimit);
+                    const { data, error } = await query;
+
+                    if (!error && data) {
+                        dataToDisplay = data;
+                    }
+                } catch (e) {
+                    console.warn("استخدام الكاش المحلي للوحة الصدارة:", e);
+                }
+            }
+
+            if (dataToDisplay.length === 0) {
+                let localBoard = JSON.parse(localStorage.getItem("devfest_prompt_battle_v4") || "[]");
+                if (activeFilterMode === "round") {
+                    localBoard = localBoard.filter(item => item.round === activeRound);
+                }
+                dataToDisplay = localBoard.slice(0, activeLimit);
+            }
+
+            renderLeaderboardRows(dataToDisplay);
+        }
+
+        function renderLeaderboardRows(items) {
             const tbody = document.getElementById("leaderboard-rows");
-            let board = JSON.parse(localStorage.getItem("gdg_prompt_battle_v2") || "[]");
-            if (board.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#94a3b8; padding:15px;">${i18n[currentLang].noScores}</td></tr>`;
+            if (!items || items.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#94a3b8; padding:14px;">${i18n[currentLang].noScores}</td></tr>`;
                 return;
             }
-            tbody.innerHTML = board.map((item, idx) => `
-                <tr class="leaderboard-row">
+            tbody.innerHTML = items.map((item, idx) => `
+                <tr>
                     <td><span style="background:#e0f2fe; color:#0369a1; padding:2px 8px; border-radius:10px; font-weight:800;">#${idx+1}</span></td>
                     <td>${item.name}</td>
                     <td style="color:#64748b;">${item.track}</td>
@@ -860,46 +1327,145 @@
         }
 
         function resetGame() {
+            playClickSound();
             document.getElementById("screen-result").classList.add("hidden-screen");
             document.getElementById("screen-start").classList.remove("hidden-screen");
             document.getElementById("mission-ready-box").classList.add("hidden-screen");
-            renderLeaderboard();
+            renderLeaderboardFromCloud();
         }
 
-        // ================= LANGUAGE TOGGLE =================
-        function toggleLanguage() {
+        // ================= 12. ADMIN ROUNDS MANAGEMENT (SAFE - NO DELETE) =================
+        const ADMIN_PIN = "gdg2026"; // رمز الأدمن
+
+        function openAdminModal() {
+            playClickSound();
+            document.getElementById("admin-modal").classList.remove("hidden-screen");
+            document.getElementById("admin-login-box").classList.remove("hidden-screen");
+            document.getElementById("admin-controls-box").classList.add("hidden-screen");
+            document.getElementById("admin-pin-input").value = "";
+        }
+
+        function closeAdminModal() {
+            playClickSound();
+            document.getElementById("admin-modal").classList.add("hidden-screen");
+        }
+
+        function verifyAdminPin() {
+            const enteredPin = document.getElementById("admin-pin-input").value.trim();
+            if (enteredPin === ADMIN_PIN) {
+                playWinSound();
+                document.getElementById("admin-login-box").classList.add("hidden-screen");
+                document.getElementById("admin-controls-box").classList.remove("hidden-screen");
+                document.getElementById("admin-round-indicator").innerText = `الجولة: ${activeRound}`;
+                loadAdminAllRecords();
+            } else {
+                alert("رمز الدخول غير صحيح!");
+            }
+        }
+
+        // بدء جولة جديدة (تصفير العرض بدون حذف الداتابيز!)
+        function adminStartNextRound() {
+            playClickSound();
+            activeRound += 1;
+            localStorage.setItem("devfest_active_round", activeRound.toString());
+            document.getElementById("admin-round-indicator").innerText = `الجولة: ${activeRound}`;
+            
+            alert(`🎉 تم بدء الجولة #${activeRound} بنجاح!\nالآن الشاشة ستصفر وتستقبل المتسابقين الجدد، مع بقاء كل السجلات السابقة محفوظة ومؤرشفة في السحابة.`);
+            
+            renderLeaderboardFromCloud();
+            loadAdminAllRecords();
+        }
+
+        // تحديد رقم جولة يدوياً (للتنقل بين الجولات السابقة)
+        function adminSetRoundPrompt() {
+            const num = prompt("أدخل رقم الجولة التي تريد تفعيلها (مثلاً: 1 أو 2):", activeRound);
+            if (num && !isNaN(num)) {
+                activeRound = parseInt(num);
+                localStorage.setItem("devfest_active_round", activeRound.toString());
+                document.getElementById("admin-round-indicator").innerText = `الجولة: ${activeRound}`;
+                renderLeaderboardFromCloud();
+                loadAdminAllRecords();
+            }
+        }
+
+        // عرض كل السجلات في شاشة الأدمن
+        async function loadAdminAllRecords() {
+            const listDiv = document.getElementById("admin-records-list");
+            listDiv.innerHTML = "جاري جلب الأرشيف الكامل من السحابة...";
+
+            let records = [];
+            if (supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from('leaderboard')
+                        .select('*')
+                        .order('score', { ascending: false });
+                    if (!error && data) records = data;
+                } catch (e) { console.error(e); }
+            }
+
+            if (records.length === 0) {
+                records = JSON.parse(localStorage.getItem("devfest_prompt_battle_v4") || "[]");
+            }
+
+            document.getElementById("admin-total-records-count").innerText = `إجمالي المسجلين: ${records.length}`;
+
+            if (records.length === 0) {
+                listDiv.innerHTML = "<p style='color:#94a3b8; padding:10px;'>لا يوجد مشاركات مسجلة حالياً.</p>";
+                return;
+            }
+
+            listDiv.innerHTML = records.map((r, i) => `
+                <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; padding:6px 10px; border-radius:8px; margin-bottom:4px; border:1px solid #e2e8f0;">
+                    <div>
+                        <strong>#${i+1} ${r.name}</strong> (${r.track}) 
+                        <span style="background:#e0f2fe; color:#0369a1; padding:1px 6px; border-radius:6px; font-size:10px; margin-right:4px;">جولة ${r.round || 1}</span>
+                    </div>
+                    <span style="color:var(--g-blue); font-weight:800;">${r.score} نقطة</span>
+                </div>
+            `).join("");
+        }
+
+        // ================= 13. LANGUAGE TOGGLE =================
+        function toggleLang() {
+            playClickSound();
             currentLang = (currentLang === "ar") ? "en" : "ar";
             document.documentElement.dir = (currentLang === "ar") ? "rtl" : "ltr";
             document.documentElement.lang = currentLang;
 
             const t = i18n[currentLang];
-            document.getElementById("ui-app-name").innerText = t.appName;
-            document.getElementById("ui-hero-title").innerText = t.heroTitle;
-            document.getElementById("ui-hero-desc").innerText = t.heroDesc;
-            document.getElementById("ui-step-1").innerText = t.step1;
-            document.getElementById("ui-step-2").innerText = t.step2;
-            document.getElementById("ui-step-3").innerText = t.step3;
-            document.getElementById("ui-name-label").innerText = t.nameLabel;
-            document.getElementById("ui-spin-btn").innerText = t.spinBtn;
-            document.getElementById("ui-start-battle-btn").innerText = t.startBattleBtn;
-            document.getElementById("ui-lb-title").innerText = t.lbTitle;
-            document.getElementById("ui-cur-player-lbl").innerText = t.curPlayerLbl;
-            document.getElementById("ui-write-prompt-lbl").innerText = t.writePromptLbl;
-            document.getElementById("ui-evaluate-btn").innerText = t.evaluateBtn;
-            document.getElementById("ui-out-of-lbl").innerText = t.outOfLbl;
-            document.getElementById("ui-rub-role").innerText = t.rubRole;
-            document.getElementById("ui-rub-specs").innerText = t.rubSpecs;
-            document.getElementById("ui-rub-cons").innerText = t.rubCons;
-            document.getElementById("ui-rub-form").innerText = t.rubForm;
-            document.getElementById("ui-play-again-btn").innerText = t.playAgainBtn;
-            document.getElementById("ui-lang-label").innerText = t.langLabel;
+            document.getElementById("lbl-arena-title").innerText = t.arenaTitle;
+            document.getElementById("lbl-arena-desc").innerText = t.arenaDesc;
+            document.getElementById("lbl-step-1").innerText = t.step1;
+            document.getElementById("lbl-step-2").innerText = t.step2;
+            document.getElementById("lbl-step-3").innerText = t.step3;
+            document.getElementById("lbl-name-input").innerText = t.nameInput;
+            document.getElementById("lbl-spin-btn").innerText = t.spinBtn;
+            document.getElementById("lbl-start-btn").innerText = t.startBtn;
+            document.getElementById("lbl-lb-heading").innerText = t.lbHeading;
+            document.getElementById("lbl-player-tag").innerText = t.playerTag;
+            document.getElementById("lbl-write-label").innerText = t.writeLabel;
+            document.getElementById("lbl-eval-btn").innerText = t.evalBtn;
+            document.getElementById("lbl-score-denom").innerText = t.scoreDenom;
+            document.getElementById("lbl-rub-role").innerText = t.rubRole;
+            document.getElementById("lbl-rub-specs").innerText = t.rubSpecs;
+            document.getElementById("lbl-rub-cons").innerText = t.rubCons;
+            document.getElementById("lbl-rub-form").innerText = t.rubForm;
+            document.getElementById("lbl-again-btn").innerText = t.againBtn;
+            document.getElementById("lbl-lang-switch").innerText = t.langSwitch;
+            document.getElementById("btn-mode-wheel").innerText = t.modeWheel;
+            document.getElementById("btn-mode-manual").innerText = t.modeManual;
+            document.getElementById("lbl-manual-prompt").innerText = t.manualPrompt;
+            document.getElementById("tab-round").innerText = t.tabRound;
+            document.getElementById("tab-all").innerText = t.tabAll;
 
-            renderLeaderboard();
+            renderManualTracks();
+            renderLeaderboardFromCloud();
         }
 
-        
-        // Init
-        renderLeaderboard();
+        // ================= INITIAL RUN =================
+        renderManualTracks();
+        renderLeaderboardFromCloud();
     </script>
 </body>
 </html>
