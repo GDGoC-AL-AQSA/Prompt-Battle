@@ -1,11 +1,8 @@
 # ⚡ PROMPT BATTLE — GDGoC DevFest Gaza 2026
+
 ### Interactive AI Prompt Engineering Arena & Real-Time Cloud Leaderboard
 
-[![GDGoC](https://img.shields.io/badge/GDGoC-Al--Aqsa%20University-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://github.com/GDGoC-AL-AQSA)
-[![Event](https://img.shields.io/badge/DevFest-Gaza%202026-EA4335?style=for-the-badge&logo=googlecloud&logoColor=white)](https://github.com/GDGoC-AL-AQSA)
-[![Database](https://img.shields.io/badge/Database-Supabase%20Cloud-34A853?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
-[![Architecture](https://img.shields.io/badge/Architecture-Client--Side%20SPA-FBBC04?style=for-the-badge&logo=javascript&logoColor=black)](#)
-[![Deployment](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-22c55e?style=for-the-badge&logo=github&logoColor=white)](https://gdgoc-al-aqsa.github.io/Prompt-Battle/)
+[![GDGoC](https://img.shields.io/badge/GDGoC-Al--Aqsa%20University-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://github.com/GDGoC-AL-AQSA) [![Event](https://img.shields.io/badge/DevFest-Gaza%202026-EA4335?style=for-the-badge&logo=googlecloud&logoColor=white)](https://github.com/GDGoC-AL-AQSA) [![Database](https://img.shields.io/badge/Database-Supabase%20Cloud-34A853?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com) [![Architecture](https://img.shields.io/badge/Architecture-Client--Side%20SPA-FBBC04?style=for-the-badge&logo=javascript&logoColor=black)](#) [![Deployment](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-22c55e?style=for-the-badge&logo=github&logoColor=white)](https://gdgoc-al-aqsa.github.io/Prompt-Battle/)
 
 ---
 
@@ -20,41 +17,51 @@ The platform turns prompt engineering from a passive concept into a competitive 
 ## 🔄 Interactive Workflow
 
 > ### 1️⃣ Arena Entry & Registration 🌐
+>
 > Competitor enters their nickname and joins the challenge lobby.
-> 
-> &nbsp;&nbsp;&nbsp;&nbsp;⬇️
+>
+>     ⬇️
 
 > ### 2️⃣ Challenge Mode Selection 🎯
+>
 > Competitor unlocks their mission through one of two modes:
+>
 > * **🎲 Spin the Wheel:** Randomized track selection via high-DPI Retina Canvas.
 > * **🎯 Manual Choice:** Direct selection from 6 specialized university tracks.
-> 
-> &nbsp;&nbsp;&nbsp;&nbsp;⬇️
+>
+>     ⬇️
 
 > ### 3️⃣ Mission Briefing 📋
+>
 > The system unlocks specific engineering problem details, required features, and grading constraints.
-> 
-> &nbsp;&nbsp;&nbsp;&nbsp;⬇️
+>
+>     ⬇️
 
 > ### 4️⃣ The 3-Minute Battle Arena ⏱️
+>
 > Active prompt drafting against a strict 180-second countdown with native Web Audio sound effects.
-> 
-> &nbsp;&nbsp;&nbsp;&nbsp;⬇️
+>
+>     ⬇️
 
 > ### 5️⃣ Automated AI Agent Evaluation ⚡
+>
 > The heuristic engine audits the submitted prompt across 4 strict pillars (0–100 Pts):
+>
 > * **Anti-Gibberish Check:** Random or short text (< 5 words) ➔ `Score: 0 Pts`
 > * **Role & Context (25 Pts)** + **Specs (25 Pts)** + **Constraints (25 Pts)** + **Output Format (25 Pts)**
-> 
-> &nbsp;&nbsp;&nbsp;&nbsp;⬇️
+>
+>     ⬇️
 
 > ### 6️⃣ Supabase Cloud Persistence ☁️
+>
 > Verified scores and feedback are streamed instantly to the cloud PostgreSQL database and tagged with the active round.
-> 
-> &nbsp;&nbsp;&nbsp;&nbsp;⬇️
+>
+>     ⬇️
 
 > ### 7️⃣ Real-Time Leaderboard 🏆
+>
 > Cross-device live score updates with instant toggle between:
+>
 > * **🎯 Current Round View:** Shows only contenders in the active batch.
 > * **🌍 All-Time Standings:** Shows top scores from the entire festival day.
 
@@ -65,54 +72,50 @@ The platform turns prompt engineering from a passive concept into a competitive 
 <div align="center">
 
 ### 1. Main Lobby & High-DPI Retina Wheel
-![Main Lobby & Retina Wheel](IMG1.jpg)
-![Main Lobby & Retina Wheel](IMG3.jpg)
-*Main lobby featuring the high-resolution vector canvas wheel for randomized track selection.*
+
+<img src="IMG1.jpg" alt="Main Lobby" width="85%" /><br> <img src="IMG3.jpg" alt="High-DPI Retina Wheel" width="85%" /><br> <sub><em>Main lobby featuring the high-resolution vector canvas wheel for randomized track selection.</em></sub>
 
 ---
 
 ### 2. Multi-Disciplinary Manual Track Selector
-![Manual Track Selection](IMG2.jpg)
-*Manual track cards tailored for diverse university faculties.*
+
+<img src="IMG2.jpg" alt="Manual Track Selection" width="85%" /><br> <sub><em>Manual track cards tailored for diverse university faculties.</em></sub>
 
 ---
 
 ### 3. The 3-Minute Battle Arena & Dynamic Timer
-![Battle Arena](IMG4.jpg)
-![Battle Arena](IMG5.jpg)
-![Battle Arena](IMG7.jpg)
-*Real-time countdown timer, live character counter, and prompt workspace.*
+
+<img src="IMG4.jpg" alt="Battle Arena View 1" width="85%" /><br> <img src="IMG5.jpg" alt="Battle Arena View 2" width="85%" /><br> <img src="IMG7.jpg" alt="Battle Arena View 3" width="85%" /><br> <sub><em>Real-time countdown timer, live character counter, and prompt workspace.</em></sub>
 
 ---
 
 ### 4. AI Agent Evaluation & Strict Rubric Breakdown
-![Score Breakdown](IMG8.jpg)
-*Objective scoring out of 100, anti-gibberish detection, and technical feedback.*
+
+<img src="IMG8.jpg" alt="Score Breakdown" width="85%" /><br> <sub><em>Objective scoring out of 100, anti-gibberish detection, and technical feedback.</em></sub>
 
 ---
 
 ### 5. Real-Time Cloud-Synced Leaderboard
-![Live Leaderboard](IMG10.jpg)
-*Instant cross-device score display powered by Supabase Cloud.*
+
+<img src="IMG10.jpg" alt="Live Leaderboard" width="85%" /><br> <sub><em>Instant cross-device score display powered by Supabase Cloud.</em></sub>
 
 ---
 
 ### 6. PIN-Protected Admin Panel & Rounds Management
-![Admin Dashboard](IMG9.jpg)
-![Admin Dashboard](IMG6.jpg)
-*Secret organizer modal for managing tournament rounds without data loss.*
+
+<img src="IMG9.jpg" alt="Admin Dashboard View 1" width="85%" /><br> <img src="IMG6.jpg" alt="Admin Dashboard View 2" width="85%" /><br> <sub><em>Secret organizer modal for managing tournament rounds without data loss.</em></sub>
 
 ---
 
 ### 7. Supabase Cloud Database Architecture
-![Supabase Database](IMG11.jpg)
-*Relational `leaderboard` table schema with round tracking.*
+
+<img src="IMG11.jpg" alt="Supabase Database" width="85%" /><br> <sub><em>Relational <code>leaderboard</code> table schema with round tracking.</em></sub>
 
 ---
 
 ### 8. Full Mobile Responsiveness & Instant Bilingual Toggle
-![Mobile & Language Toggle](IMG12.jpg)
-*`IMG8.png` — Seamless switching between English (LTR) and Arabic (RTL) interfaces.*
+
+<img src="IMG12.jpg" alt="Mobile & Language Toggle" width="85%" /><br> <sub><em>Seamless switching between English (LTR) and Arabic (RTL) interfaces.</em></sub>
 
 </div>
 
@@ -121,11 +124,13 @@ The platform turns prompt engineering from a passive concept into a competitive 
 ## 🌟 Key Technical Features
 
 ### 1. Real-Time Cloud Database Integration (Supabase)
+
 * **Live Cross-Device Sync:** Powered by **Supabase PostgreSQL** via official REST endpoints. Scores submitted from attendee smartphones or kiosk laptops appear instantly across all projector screens.
 * **Offline-First Resilience:** Engineered with a fault-tolerant fallback mechanism. If venue internet drops, the system seamlessly routes score persistence to browser `localStorage` without interruption.
 * **Client-Side Security:** Built using the public anonymous publishable key (`sb_publishable_...`) with open insert/read policies, eliminating the need to expose private server secrets.
 
 ### 2. Non-Destructive Rounds Management (Soft-Reset System)
+
 * **Zero Data Loss:** Traditional systems clear screens by executing destructive database `DELETE` queries. Prompt Battle introduces an enterprise **Rounds Architecture**.
 * **Batch Segmentation:** Organizers can trigger `Start Next Round` via the admin dashboard. The active round counter increments (`round = round + 1`), clearing the active display for the next batch of students while keeping past records safely archived in the cloud.
 * **Dual-View Leaderboard:**
@@ -134,6 +139,7 @@ The platform turns prompt engineering from a passive concept into a competitive 
 * **Protected Admin Modal:** Restricted via secure PIN code (`gdg2026`) directly from the UI.
 
 ### 3. Strict Heuristic AI Evaluator & Anti-Gibberish Engine
+
 * **True Zero Baseline:** Starts grading at 0 points. Random text (e.g., `asdasdasd`) or submissions under 5 words are immediately flagged, resulting in a strict zero score.
 * **Standardized 4-Pillar Engineering Rubric (100 Pts Total):**
   * `Role & Persona (25 Pts)`: Detects senior engineering personas and contextual definitions.
@@ -142,11 +148,14 @@ The platform turns prompt engineering from a passive concept into a competitive 
   * `Output Format (25 Pts)`: Audits explicit constraints on delivery format (JSON, single-file HTML, markdown).
 
 ### 4. Zero-Asset Sound Synthesizer (Web Audio API)
+
 * Uses the native browser **Web Audio API** to synthesize all sound effects mathematically in real-time.
 * Generates crisp wheel tick sounds, tactile button clicks, and celebration chimes without loading external `.mp3` files, ensuring 100% offline audio reliability.
 
 ### 5. Multi-Disciplinary Mission Bank
+
 Supports 6 diverse university tracks:
+
 1. 🤖 **AI & Autonomous Agents:** Building Python pipelines and research agents.
 2. 🛡️ **Cybersecurity:** Auditing login scripts against SQL Injection and data leaks.
 3. 🏛️ **Architecture & Sustainable Design:** Designing climate-resilient, solar-efficient concepts.
@@ -155,6 +164,7 @@ Supports 6 diverse university tracks:
 6. 🎓 **Education & Gamified Learning:** Developing gamified STEM lesson plans.
 
 ### 6. Full Bilingual Architecture (English & Arabic)
+
 * Features an instant top-nav language toggle.
 * Automatically mirrors the entire layout and typography between **English (LTR)** and **Arabic (RTL)** with specialized typography (Cairo & Plus Jakarta Sans).
 
@@ -199,21 +209,26 @@ Supports 6 diverse university tracks:
 ## 🚀 How to Run & Deploy
 
 ### Local Development:
+
 1. Clone the repository:
+
    ```bash
    git clone https://github.com/GDGoC-AL-AQSA/Prompt-Battle.git
    ```
 2. Navigate to the project folder:
+
    ```bash
    cd Prompt-Battle
    ```
 3. Open `index.html` in your browser, or launch it with the VS Code **Live Server** extension.
 
 ### Cloud Deployment (GitHub Pages):
+
 1. Push `index.html` and your screenshots to your public repository on GitHub.
 2. In your repo, go to **Settings** ➡️ **Pages**.
 3. Under **Branch**, select `main` and root directory `/`, then click **Save**.
 4. Your application will be live at:
+
    ```
    https://gdgoc-al-aqsa.github.io/Prompt-Battle/
    ```
@@ -227,15 +242,13 @@ Designed, engineered, and maintained by:
 <div align="left">
 
 ### **Eng. Deema AL-Maqadma**
-* **Role:** Technical Team Lead & Core Team Member  
-* **Organization:** Google Developer Groups on Campus (GDGoC) — Al-Aqsa University  
+
+* **Role:** Technical Team Lead & Core Team Member
+* **Organization:** Google Developer Groups on Campus (GDGoC) — Al-Aqsa University
 * **GitHub Profile:** [👉 @Deema-AL-Maqadma](https://github.com/Deema-AL-Maqadma)
 
 </div>
 
 ---
 
-<div align="center">
-  <sub>Built with passion to empower the student developer community in Gaza 💙🇵🇸</sub><br>
-  <sub>DevFest Gaza 2026 — Google Developer Groups on Campus Al-Aqsa University</sub>
-</div>
+<div align="center"> <sub>Built with passion to empower the student developer community in Gaza 💙🇵🇸</sub><br> <sub>DevFest Gaza 2026 — Google Developer Groups on Campus Al-Aqsa University</sub> </div>
